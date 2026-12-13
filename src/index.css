@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-avenore-primary: #430dff;
+  --color-avenore-cyan: #00f6ff;
+  --color-avenore-accent: #1ab9ff;
+  --color-avenore-dark: #070710;
+  --color-avenore-ink: #0b0b14;
+
+  --font-sans: "Plus Jakarta Sans", "Alexandria", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Alexandria", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: "Alexandria", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+html[dir="rtl"] .font-display {
+  font-family: var(--font-arabic);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+}
+
+.avenore-gradient {
+  background: linear-gradient(135deg, #430dff 0%, #1ab9ff 58%, #00f6ff 100%);
+}
+
+.avenore-gradient-text {
+  background: linear-gradient(135deg, #430dff 0%, #1ab9ff 60%, #00f6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.avenore-card-gradient {
+  background: linear-gradient(135deg, #430dff 0%, #1754ff 48%, #1ab9ff 100%);
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee-left,
+.marquee-pause:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 42s linear infinite;
+}
+
+/* Subtle architectural grid like Trifid/Avenore slides */
+.bg-avenore-grid {
+  background-image:
+    linear-gradient(to right, rgba(67, 13, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(67, 13, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-avenore-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
