@@ -55,16 +55,16 @@ export const AboutClientsSection: React.FC<{ lang: Lang }> = ({ lang }) => {
                 {lang === 'en' ? 'Who We Are' : 'من نحن'}
               </span>
 
-              <h2 className="font-display text-[clamp(2.4rem,4.8vw,4.25rem)] font-normal uppercase leading-[0.98] tracking-[-0.03em] text-[#0B0B14]">
+              <h2 className="font-display text-[clamp(2.4rem,4.8vw,4.25rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-[#140836]">
                 {lang === 'en' ? (
                   <>
                     WE MAKE MARKETING{' '}
-                    <span className="text-[#430DFF] font-medium">WORK.</span>
+                    <span className="text-[#430DFF]">WORK.</span>
                   </>
                 ) : (
                   <>
                     نجعل التسويق{' '}
-                    <span className="text-[#430DFF] font-medium">يعمل بذكاء.</span>
+                    <span className="text-[#430DFF]">يعمل بذكاء.</span>
                   </>
                 )}
               </h2>
@@ -155,7 +155,7 @@ export const AboutClientsSection: React.FC<{ lang: Lang }> = ({ lang }) => {
                 <span className="font-mono-label text-xs uppercase tracking-[0.16em] text-[#430DFF]">
                   {lang === 'en' ? 'Our Clients' : 'شركاء النجاح'}
                 </span>
-                <h3 className="font-display text-2xl sm:text-3xl font-normal uppercase text-[#0B0B14] mt-1">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#140836] mt-1">
                   {lang === 'en' ? 'BRANDS THAT TRUST AVENORE.' : 'علامات تجارية تثق بأفينور.'}
                 </h3>
               </div>
@@ -225,22 +225,22 @@ export const AboutClientsSection: React.FC<{ lang: Lang }> = ({ lang }) => {
       </section>
 
       {/* CONNECTED ECOSYSTEM */}
-      <section id="ecosystem" className="py-20 bg-[#F6F8FC]">
+      <section id="ecosystem" className="py-20 bg-[#F7F4FF]">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="max-w-3xl mb-12">
             <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#430DFF]/10 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#430DFF]">
               {lang === 'en' ? 'More Than Marketing' : 'أكثر من مجرد تسويق'}
             </span>
-            <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-normal uppercase leading-[0.98] tracking-[-0.03em] text-[#0B0B14]">
+            <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-[#140836]">
               {lang === 'en' ? (
                 <>
                   EVERYTHING WORKS BETTER{' '}
-                  <span className="text-[#430DFF] font-medium">TOGETHER.</span>
+                  <span className="text-[#430DFF]">TOGETHER.</span>
                 </>
               ) : (
                 <>
                   كل العناصر تعمل معاً{' '}
-                  <span className="text-[#430DFF] font-medium">بتناغم.</span>
+                  <span className="text-[#430DFF]">بتناغم.</span>
                 </>
               )}
             </h2>

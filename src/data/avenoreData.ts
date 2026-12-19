@@ -22,20 +22,20 @@ export interface ClientItem {
 
 export const CLIENTS: ClientItem[] = [
   { name: 'SHI HEALTHY', sub: 'شِ هيلثي', category: 'F&B' },
-  { name: 'KOORA', sub: 'حكورة', category: 'Sports Media' },
-  { name: 'ORBIT', sub: 'Creative Studio', category: 'Entertainment' },
+  { name: 'HAKOURA', sub: 'حكورة', category: 'Sports & Community' },
+  { name: 'ORBIT', sub: 'أوربت', category: 'Entertainment' },
   { name: 'RAIZO', sub: 'Sushi • Rolls • More', category: 'Dining' },
   { name: 'ALOSSOS', sub: 'الأسس للأنظمة', category: 'Tech & Systems' },
   { name: 'EAZYSOFT', sub: 'Software Solutions', category: 'SaaS' },
-  { name: 'BADRAN', sub: 'Electronics', category: 'Retail' },
+  { name: 'BADRAN ELECTRONICS', sub: 'بدران للإلكترونيات', category: 'Retail' },
   { name: 'REWAQ', sub: 'رُواق', category: 'Hospitality' },
   { name: 'BARAZILIO', sub: 'Specialty Coffee', category: 'F&B' },
-  { name: 'MVIEW MALL', sub: 'Retail Destination', category: 'Real Estate' },
+  { name: 'MVIEW MALL', sub: 'MView Mall', category: 'Real Estate' },
   { name: 'AL JABAL', sub: 'مطعم الجبل', category: 'Restaurant' },
   { name: 'ORA DOC', sub: 'Homecare', category: 'Healthcare' },
   { name: 'COMMERCIAL PARKING', sub: 'المواقف التجارية', category: 'Infrastructure' },
-  { name: 'TOTAL CARE', sub: 'Medical Center', category: 'Healthcare' },
-  { name: 'BARBA CLINIC', sub: 'عيادة باربا للأسنان', category: 'Dental Care' },
+  { name: 'TOTAL CARE', sub: 'Total Care Medical Center', category: 'Healthcare' },
+  { name: 'BARBARA CLINIC', sub: 'عيادة باربرا للأسنان', category: 'Dental Care' },
 ];
 
 export const SERVICES: ServiceItem[] = [

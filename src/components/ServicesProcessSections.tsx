@@ -33,16 +33,16 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
               <span className="inline-flex items-center px-3.5 py-1 rounded-full border border-[#0B0B14]/12 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#430DFF]">
                 {lang === 'en' ? 'Our Services' : 'خدماتنا'}
               </span>
-              <h2 className="mt-4 font-display text-[clamp(2.2rem,4.6vw,4rem)] font-normal uppercase leading-[0.98] tracking-[-0.03em] text-[#0B0B14]">
+              <h2 className="mt-4 font-display text-[clamp(2.2rem,4.6vw,4rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-[#140836]">
                 {lang === 'en' ? (
                   <>
                     EVERYTHING YOUR BRAND NEEDS TO{' '}
-                    <span className="text-[#430DFF] font-medium">MOVE FORWARD.</span>
+                    <span className="text-[#430DFF]">MOVE FORWARD.</span>
                   </>
                 ) : (
                   <>
                     كل ما تحتاجه علامتك{' '}
-                    <span className="text-[#430DFF] font-medium">للانطلاق للأمام.</span>
+                    <span className="text-[#430DFF]">للانطلاق للأمام.</span>
                   </>
                 )}
               </h2>
@@ -119,29 +119,29 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
         </div>
       </section>
 
-      {/* DARK OBSIDIAN SECTION: DIGITAL & AI VALUE */}
-      <section className="py-20 sm:py-28 bg-[#070710] bg-avenore-grid-dark text-white relative overflow-hidden">
+      {/* DARK PURPLE SECTION: DIGITAL & AI VALUE */}
+      <section className="py-20 sm:py-28 bg-[#140542] bg-avenore-grid-dark text-white relative overflow-hidden">
         <div className="pointer-events-none absolute top-0 end-0 w-[440px] h-[440px] opacity-15">
-          <FluidPattern className="w-full h-full" color="#1AB9FF" />
+          <FluidPattern className="w-full h-full" color="#00F6FF" />
         </div>
 
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#00F6FF]">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00F6FF]/12 border border-[#00F6FF]/25 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#00F6FF]">
                 <Cpu className="w-3.5 h-3.5" />
                 <span>{lang === 'en' ? 'Digital & AI Systems' : 'التحول الرقمي والذكاء الاصطناعي'}</span>
               </span>
-              <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-normal uppercase leading-[0.98] tracking-[-0.03em]">
+              <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em]">
                 {lang === 'en' ? (
                   <>
                     TURN DIGITAL POTENTIAL INTO{' '}
-                    <span className="text-[#00F6FF] font-medium">BUSINESS VALUE.</span>
+                    <span className="text-[#00F6FF]">BUSINESS VALUE.</span>
                   </>
                 ) : (
                   <>
                     حوّل حضورك الرقمي إلى{' '}
-                    <span className="text-[#00F6FF] font-medium">قيمة حقيقية للأعمال.</span>
+                    <span className="text-[#00F6FF]">قيمة حقيقية للأعمال.</span>
                   </>
                 )}
               </h2>
@@ -156,9 +156,9 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
 
           <div className="grid lg:grid-cols-2 gap-6">
             {/* Website Design & Development Card */}
-            <div className="rounded-[32px] bg-white/[0.04] border border-white/10 p-7 sm:p-9 flex flex-col justify-between hover:border-[#1AB9FF]/50 transition-colors">
+            <div className="rounded-[32px] bg-[#1D0959] border border-white/12 p-7 sm:p-9 flex flex-col justify-between hover:border-[#00F6FF]/55 transition-colors">
               {/* UI Wireframe Graphic */}
-              <div className="rounded-2xl bg-[#0E1020] border border-white/10 p-5 mb-7">
+              <div className="rounded-2xl bg-[#110438] border border-white/12 p-5 mb-7">
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
                   <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
@@ -197,9 +197,9 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
             </div>
 
             {/* AI-Powered Systems & Automation Card */}
-            <div className="rounded-[32px] bg-white/[0.04] border border-white/10 p-7 sm:p-9 flex flex-col justify-between hover:border-[#00F6FF]/50 transition-colors">
+            <div className="rounded-[32px] bg-[#1D0959] border border-white/12 p-7 sm:p-9 flex flex-col justify-between hover:border-[#00F6FF]/55 transition-colors">
               {/* Workflow Diagram Graphic */}
-              <div className="rounded-2xl bg-[#0E1020] border border-white/10 p-5 mb-7 flex items-center justify-between gap-3">
+              <div className="rounded-2xl bg-[#110438] border border-white/12 p-5 mb-7 flex items-center justify-between gap-3">
                 <div className="space-y-3">
                   <div className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono-label text-white/80">
                     Lead Capture
@@ -241,7 +241,7 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
       </section>
 
       {/* CREATIVE SHOWCASE: MAKE YOUR BRAND IMPOSSIBLE TO IGNORE */}
-      <section className="py-20 sm:py-24 bg-[#F6F8FC]">
+      <section className="py-20 sm:py-24 bg-[#F7F4FF]">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-6">
@@ -250,16 +250,16 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
                 <span>{lang === 'en' ? 'Creative Studio' : 'الاستوديو الإبداعي'}</span>
               </span>
 
-              <h2 className="font-display text-[clamp(2.2rem,4.4vw,3.75rem)] font-normal uppercase leading-[0.98] tracking-[-0.03em] text-[#0B0B14]">
+              <h2 className="font-display text-[clamp(2.2rem,4.4vw,3.75rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-[#140836]">
                 {lang === 'en' ? (
                   <>
                     MAKE YOUR BRAND IMPOSSIBLE TO{' '}
-                    <span className="text-[#430DFF] font-medium">IGNORE.</span>
+                    <span className="text-[#430DFF]">IGNORE.</span>
                   </>
                 ) : (
                   <>
                     اجعل علامتك التجارية{' '}
-                    <span className="text-[#430DFF] font-medium">مستحيلة التجاهل.</span>
+                    <span className="text-[#430DFF]">مستحيلة التجاهل.</span>
                   </>
                 )}
               </h2>
@@ -347,16 +347,16 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
             <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#430DFF]/10 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#430DFF]">
               {lang === 'en' ? 'How We Work' : 'كيف نعمل'}
             </span>
-            <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.85rem)] font-normal uppercase leading-[0.98] tracking-[-0.03em] text-[#0B0B14]">
+            <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.85rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-[#140836]">
               {lang === 'en' ? (
                 <>
                   WE BUILD GROWTH WITH{' '}
-                  <span className="text-[#430DFF] font-medium">PURPOSE.</span>
+                  <span className="text-[#430DFF]">PURPOSE.</span>
                 </>
               ) : (
                 <>
                   نبني النمو بخطوات{' '}
-                  <span className="text-[#430DFF] font-medium">مدروسة.</span>
+                  <span className="text-[#430DFF]">مدروسة.</span>
                 </>
               )}
             </h2>
@@ -369,7 +369,7 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
                 className={`rounded-[28px] p-7 flex flex-col justify-between min-h-[260px] transition-all ${
                   step.highlight
                     ? 'avenore-card-gradient text-white shadow-[0_24px_55px_-15px_rgba(67,13,255,0.5)]'
-                    : 'bg-[#F6F8FC] border border-[#0B0B14]/8 text-[#0B0B14] hover:border-[#430DFF]/35'
+                    : 'bg-[#F7F4FF] border border-[#430DFF]/10 text-[#140836] hover:border-[#430DFF]/40'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -402,26 +402,26 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
         </div>
       </section>
 
-      {/* DARK OBSIDIAN SECTION: REGIONAL PRESENCE */}
-      <section className="py-20 sm:py-28 bg-[#070710] bg-avenore-grid-dark text-white">
+      {/* DARK PURPLE SECTION: REGIONAL PRESENCE */}
+      <section className="py-20 sm:py-28 bg-[#140542] bg-avenore-grid-dark text-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#00F6FF]">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00F6FF]/12 border border-[#00F6FF]/25 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#00F6FF]">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>{lang === 'en' ? 'Where We Operate' : 'نطاق عملنا'}</span>
               </span>
 
-              <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-normal uppercase leading-[0.98] tracking-[-0.03em]">
+              <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em]">
                 {lang === 'en' ? (
                   <>
                     BUILT FOR THE REGION.{' '}
-                    <span className="text-[#00F6FF] font-medium">OPERATING EVERYWHERE.</span>
+                    <span className="text-[#00F6FF]">OPERATING EVERYWHERE.</span>
                   </>
                 ) : (
                   <>
                     حضورٌ قوي في{' '}
-                    <span className="text-[#00F6FF] font-medium">أبرز أسواق المنطقة.</span>
+                    <span className="text-[#00F6FF]">أبرز أسواق المنطقة.</span>
                   </>
                 )}
               </h2>
@@ -455,7 +455,7 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
 
             {/* Interactive Regional Node Radar */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-[32px] bg-[#0D0E1B] border border-white/10 h-[320px] sm:h-[360px] overflow-hidden p-6">
+              <div className="relative rounded-[32px] bg-[#1D0959] border border-white/12 h-[320px] sm:h-[360px] overflow-hidden p-6">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(67,13,255,0.22),transparent_70%)]" />
                 <svg viewBox="0 0 100 100" className="w-full h-full opacity-30" aria-hidden="true">
                   <line x1="18" y1="44" x2="34" y2="36" stroke="#00F6FF" strokeWidth="0.4" strokeDasharray="1.5 1.5" />
@@ -512,7 +512,7 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
                 <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/15 font-mono-label text-[11px] uppercase tracking-[0.18em] text-[#00F6FF]">
                   {lang === 'en' ? 'Start Something Real' : 'ابدأ رحلة النمو'}
                 </span>
-                <h2 className="font-display text-[clamp(2.4rem,5vw,4.2rem)] font-normal uppercase leading-[0.96] tracking-[-0.03em]">
+                <h2 className="font-display text-[clamp(2.4rem,5vw,4.2rem)] font-bold uppercase leading-[0.96] tracking-[-0.03em]">
                   {lang === 'en' ? 'READY TO GROW?' : 'هل أنت مستعد للنمو؟'}
                 </h2>
                 <p className="text-base sm:text-lg text-white/85 max-w-xl">
@@ -583,7 +583,7 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#070710] text-white pt-16 pb-10 border-t border-white/10">
+      <footer className="bg-[#140542] text-white pt-16 pb-10 border-t border-white/12">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
             <div className="md:col-span-5 space-y-4">

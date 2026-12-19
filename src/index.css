@@ -1,16 +1,86 @@
 @import "tailwindcss";
 
+/* Thmanyah Sans (Arabic Primary & Body) */
+@font-face {
+  font-family: "ThmanyahSans";
+  src: url("/fonts/thmanyahsans-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ThmanyahSans";
+  src: url("/fonts/thmanyahsans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ThmanyahSans";
+  src: url("/fonts/thmanyahsans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ThmanyahSans";
+  src: url("/fonts/thmanyahsans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ThmanyahSans";
+  src: url("/fonts/thmanyahsans-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Thmanyah Serif Display (Arabic Display Headings) */
+@font-face {
+  font-family: "ThmanyahDisplay";
+  src: url("/fonts/thmanyahserifdisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ThmanyahDisplay";
+  src: url("/fonts/thmanyahserifdisplay-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ThmanyahDisplay";
+  src: url("/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "ThmanyahDisplay";
+  src: url("/fonts/thmanyahserifdisplay-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-avenore-primary: #430dff;
+  --color-avenore-purple-deep: #140542;
+  --color-avenore-purple-dark: #1d0959;
+  --color-avenore-purple-mid: #6133ff;
+  --color-avenore-purple-soft: #f5f1ff;
   --color-avenore-cyan: #00f6ff;
-  --color-avenore-accent: #1ab9ff;
-  --color-avenore-dark: #070710;
-  --color-avenore-ink: #0b0b14;
+  --color-avenore-ink: #140836;
 
-  --font-sans: "Plus Jakarta Sans", "Alexandria", system-ui, -apple-system, sans-serif;
-  --font-display: "Space Grotesk", "Alexandria", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "ThmanyahSans", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "ThmanyahDisplay", "ThmanyahSans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-arabic: "Alexandria", "Plus Jakarta Sans", sans-serif;
+  --font-arabic: "ThmanyahSans", "Plus Jakarta Sans", sans-serif;
+  --font-arabic-display: "ThmanyahDisplay", "ThmanyahSans", sans-serif;
 }
 
 @layer base {
@@ -29,26 +99,31 @@
 }
 
 html[dir="rtl"] .font-display {
-  font-family: var(--font-arabic);
+  font-family: var(--font-arabic-display);
 }
 
 .font-mono-label {
   font-family: var(--font-mono);
 }
 
+/* White <-> Purple Shades Gradients */
 .avenore-gradient {
-  background: linear-gradient(135deg, #430dff 0%, #1ab9ff 58%, #00f6ff 100%);
-}
-
-.avenore-gradient-text {
-  background: linear-gradient(135deg, #430dff 0%, #1ab9ff 60%, #00f6ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: linear-gradient(135deg, #5a2bff 0%, #430dff 52%, #240585 100%);
 }
 
 .avenore-card-gradient {
-  background: linear-gradient(135deg, #430dff 0%, #1754ff 48%, #1ab9ff 100%);
+  background: linear-gradient(135deg, #5424ff 0%, #430dff 48%, #270696 100%);
+}
+
+.avenore-light-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f2ff 100%);
+}
+
+.avenore-gradient-text {
+  background: linear-gradient(135deg, #430dff 0%, #7b52ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @keyframes marquee-left {
@@ -109,17 +184,16 @@ html[dir="rtl"] .font-display {
   animation: spin-slow 42s linear infinite;
 }
 
-/* Subtle architectural grid like Trifid/Avenore slides */
 .bg-avenore-grid {
   background-image:
-    linear-gradient(to right, rgba(67, 13, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(67, 13, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(67, 13, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(67, 13, 255, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .bg-avenore-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 246, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 246, 255, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
 }

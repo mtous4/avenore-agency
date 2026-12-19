@@ -60,18 +60,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onOpenBrief }) =
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Headline + Intro */}
           <div className="lg:col-span-6 space-y-6">
-            <h1 className="font-display text-[clamp(2.75rem,6.3vw,5.4rem)] font-normal uppercase leading-[0.96] tracking-[-0.03em] text-[#0B0B14]">
+            <h1 className="font-display text-[clamp(2.75rem,6.3vw,5.4rem)] font-bold uppercase leading-[0.96] tracking-[-0.03em] text-[#140836]">
               {lang === 'en' ? (
                 <>
                   AVENORE — <br />
                   MARKETING WITH{' '}
-                  <span className="avenore-gradient-text font-medium">PURPOSE.</span>
+                  <span className="avenore-gradient-text font-bold">PURPOSE.</span>
                 </>
               ) : (
                 <>
                   أفينور — <br />
                   تسويقٌ يصنع{' '}
-                  <span className="avenore-gradient-text font-medium">الأثر.</span>
+                  <span className="avenore-gradient-text font-bold">الأثر.</span>
                 </>
               )}
             </h1>

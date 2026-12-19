@@ -27,9 +27,9 @@ export const AvenoreMark: React.FC<MarkProps> = ({
     <svg viewBox="0 0 120 120" fill="none" className={className} aria-hidden="true">
       <defs>
         <linearGradient id={`av-grad-${id}`} x1="12" y1="108" x2="108" y2="12" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#430DFF" />
-          <stop offset="55%" stopColor="#1AB9FF" />
-          <stop offset="100%" stopColor="#00F6FF" />
+          <stop offset="0%" stopColor="#270696" />
+          <stop offset="55%" stopColor="#430DFF" />
+          <stop offset="100%" stopColor="#7C4DFF" />
         </linearGradient>
       </defs>
       <rect
@@ -58,12 +58,12 @@ export const AvenoreLogo: React.FC<LogoProps> = ({ dark = false, showTagline = t
       <div className="flex items-baseline gap-1">
         <span
           className={`font-display text-lg font-bold tracking-tight ${
-            dark ? 'text-white' : 'text-[#0B0B14]'
+            dark ? 'text-white' : 'text-[#140836]'
           }`}
         >
           AVENORE
         </span>
-        <span className="font-display text-[11px] font-semibold tracking-[0.16em] text-[#1AB9FF]">
+        <span className={`font-display text-[11px] font-bold tracking-[0.16em] ${dark ? 'text-[#00F6FF]' : 'text-[#430DFF]'}`}>
           AGENCY
         </span>
       </div>

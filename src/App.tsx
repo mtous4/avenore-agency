@@ -22,7 +22,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#0B0B14]">
+    <div className="min-h-screen bg-white text-[#140836]">
       <Navbar
         lang={lang}
         onToggleLang={() => setLang((prev) => (prev === 'en' ? 'ar' : 'en'))}
