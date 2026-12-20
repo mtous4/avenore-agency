@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
   Bot,
@@ -92,12 +93,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onOpenBrief }) =
                 <ArrowUpRight className="w-4 h-4" />
               </button>
 
-              <a
-                href="#services"
-                className="inline-flex items-center gap-2 px-7 h-13 rounded-full border border-[#0B0B14]/15 bg-white text-[#0B0B14] text-sm sm:text-base font-medium hover:border-[#430DFF] hover:text-[#430DFF] transition-colors"
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 px-7 h-13 rounded-full border border-[#430DFF]/18 bg-white text-[#140836] text-sm sm:text-base font-medium hover:border-[#430DFF] hover:text-[#430DFF] transition-colors"
               >
                 <span>{lang === 'en' ? 'Explore 9 Services' : 'استكشف خدماتنا'}</span>
-              </a>
+              </Link>
             </div>
           </div>
 
