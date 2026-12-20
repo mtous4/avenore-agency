@@ -92,6 +92,14 @@
   html[dir="rtl"] {
     font-family: var(--font-arabic);
   }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4 {
+    letter-spacing: 0 !important;
+    line-height: 1.28 !important;
+  }
 }
 
 .font-display {
@@ -99,7 +107,8 @@
 }
 
 html[dir="rtl"] .font-display {
-  font-family: var(--font-arabic-display);
+  font-family: var(--font-arabic);
+  letter-spacing: 0 !important;
 }
 
 .font-mono-label {

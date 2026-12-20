@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, Layers } from 'lucide-react';
-import { PILLARS, SERVICES, type Lang } from '../data/avenoreData';
+import { lp, PILLARS, SERVICES, type Lang } from '../data/avenoreData';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 interface ServicesPageProps {
   lang: Lang;
@@ -9,9 +10,15 @@ interface ServicesPageProps {
 }
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onOpenBrief }) => {
-  const [searchParams] = useSearchParams();
-  const focusedSlug = searchParams.get('focus');
-  const [filter, setFilter] = useState<'all' | 'strategy' | 'content' | 'tech'>('all');
+  const [filter, setFilter] = useState<'all' | 'strategy' | 'content' | 'ads' | 'tech'>('all');
+
+  usePageSeo({
+    lang,
+    titleEn: 'Services — Strategy, Paid Ads, Web & AI | Avenore Agency',
+    titleAr: 'الخدمات — الاستراتيجية، الإعلانات الممولة، المواقع والذكاء الاصطناعي | أفينور',
+    descEn: 'Explore 10 integrated services including Marketing Strategy, Branding, Google & Meta Ads, Websites, and AI Automation.',
+    descAr: 'اكتشف 10 خدمات متكاملة تشمل الاستراتيجية، الهوية، إعلانات Google وMeta، المواقع، وأتمتة الذكاء الاصطناعي.',
+  });
 
   const filteredServices = useMemo(() => {
     if (filter === 'all') return SERVICES;
@@ -19,8 +26,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onOpenBrief })
   }, [filter]);
 
   const filters = [
-    { key: 'all' as const, label: { en: 'All 9 Services', ar: 'جميع الخدمات (09)' } },
+    { key: 'all' as const, label: { en: 'All 10 Services', ar: 'جميع الخدمات (10)' } },
     { key: 'strategy' as const, label: { en: 'Strategy & Brand', ar: 'الاستراتيجية والهوية' } },
+    { key: 'ads' as const, label: { en: 'Google & Meta Ads', ar: 'الإعلانات الممولة' } },
     { key: 'content' as const, label: { en: 'Content & Studio', ar: 'المحتوى والإنتاج' } },
     { key: 'tech' as const, label: { en: 'Web & AI Systems', ar: 'المواقع والذكاء الاصطناعي' } },
   ];
@@ -75,55 +83,58 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ lang, onOpenBrief })
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredServices.map((svc) => {
-              const isFocused = focusedSlug === svc.slug;
-              return (
-                <div
-                  key={svc.num}
-                  className={`rounded-[30px] p-7 sm:p-8 flex flex-col justify-between transition-all ${
-                    isFocused
-                      ? 'bg-white border-2 border-[#430DFF] shadow-[0_24px_60px_-15px_rgba(67,13,255,0.25)]'
-                      : 'bg-[#F7F4FF] border border-[#430DFF]/10 hover:bg-white hover:border-[#430DFF]/40 hover:shadow-xl'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <span className="font-mono-label text-xs font-bold text-white bg-[#430DFF] px-3 py-1 rounded-full">
-                        {svc.num}
-                      </span>
-                      <span className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[#430DFF]">
-                        {svc.tag[lang]}
-                      </span>
-                    </div>
-
-                    <h2 className="font-display text-2xl font-bold text-[#140836]">
-                      {svc.title[lang]}
-                    </h2>
-                    <p className="text-sm text-[#140836]/72 mt-2.5 leading-relaxed">
-                      {svc.desc[lang]}
-                    </p>
-
-                    <ul className="mt-6 space-y-2.5 pt-5 border-t border-[#430DFF]/10">
-                      {svc.deliverables[lang].map((item) => (
-                        <li key={item} className="flex items-center gap-2.5 text-sm text-[#140836]/85">
-                          <CheckCircle2 className="w-4 h-4 text-[#430DFF] shrink-0" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+            {filteredServices.map((svc) => (
+              <div
+                key={svc.num}
+                className="rounded-[30px] p-7 sm:p-8 flex flex-col justify-between transition-all bg-[#F7F4FF] border border-[#430DFF]/10 hover:bg-white hover:border-[#430DFF]/40 hover:shadow-xl"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="font-mono-label text-xs font-bold text-white bg-[#430DFF] px-3 py-1 rounded-full">
+                      {svc.num}
+                    </span>
+                    <span className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[#430DFF]">
+                      {svc.tag[lang]}
+                    </span>
                   </div>
 
+                  <Link to={lp(`/services/${svc.slug}`, lang)} className="hover:text-[#430DFF] transition-colors">
+                    <h2 className="font-display text-2xl font-bold text-[#140836] hover:text-[#430DFF]">
+                      {svc.title[lang]}
+                    </h2>
+                  </Link>
+                  <p className="text-sm text-[#140836]/72 mt-2.5 leading-relaxed">
+                    {svc.desc[lang]}
+                  </p>
+
+                  <ul className="mt-6 space-y-2.5 pt-5 border-t border-[#430DFF]/10">
+                    {svc.deliverables[lang].map((item) => (
+                      <li key={item} className="flex items-center gap-2.5 text-sm text-[#140836]/85">
+                        <CheckCircle2 className="w-4 h-4 text-[#430DFF] shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-7 flex gap-2">
+                  <Link
+                    to={lp(`/services/${svc.slug}`, lang)}
+                    className="flex-1 h-11 rounded-full border border-[#430DFF]/25 text-[#430DFF] text-xs font-semibold inline-flex items-center justify-center hover:bg-[#430DFF]/8 transition-colors"
+                  >
+                    {lang === 'en' ? 'Details' : 'التفاصيل'}
+                  </Link>
                   <button
                     type="button"
                     onClick={() => onOpenBrief(svc.title[lang])}
-                    className="mt-7 w-full h-12 rounded-full avenore-card-gradient text-white text-sm font-semibold inline-flex items-center justify-center gap-2 hover:brightness-110 transition-all cursor-pointer"
+                    className="flex-1 h-11 rounded-full avenore-card-gradient text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:brightness-110 transition-all cursor-pointer"
                   >
-                    <span>{lang === 'en' ? 'Request This Service' : 'اطلب هذه الخدمة'}</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#00F6FF]" />
+                    <span>{lang === 'en' ? 'Request' : 'اطلب الخدمة'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#00F6FF]" />
                   </button>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
       </section>

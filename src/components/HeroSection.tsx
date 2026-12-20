@@ -11,7 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AvenoreMark, FluidPattern } from './BrandAssets';
-import type { Lang } from '../data/avenoreData';
+import { lp, type Lang } from '../data/avenoreData';
 
 interface HeroSectionProps {
   lang: Lang;
@@ -61,7 +61,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onOpenBrief }) =
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Headline + Intro */}
           <div className="lg:col-span-6 space-y-6">
-            <h1 className="font-display text-[clamp(2.75rem,6.3vw,5.4rem)] font-bold uppercase leading-[0.96] tracking-[-0.03em] text-[#140836]">
+            <h1
+              className={`font-display text-[clamp(2.65rem,6vw,5.2rem)] font-bold uppercase text-[#140836] ${
+                lang === 'ar'
+                  ? 'leading-[1.24] tracking-normal'
+                  : 'leading-[0.96] tracking-[-0.03em]'
+              }`}
+            >
               {lang === 'en' ? (
                 <>
                   AVENORE — <br />
@@ -94,10 +100,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onOpenBrief }) =
               </button>
 
               <Link
-                to="/services"
+                to={lp('/services', lang)}
                 className="inline-flex items-center gap-2 px-7 h-13 rounded-full border border-[#430DFF]/18 bg-white text-[#140836] text-sm sm:text-base font-medium hover:border-[#430DFF] hover:text-[#430DFF] transition-colors"
               >
-                <span>{lang === 'en' ? 'Explore 9 Services' : 'استكشف خدماتنا'}</span>
+                <span>{lang === 'en' ? 'Explore 10 Services' : 'استكشف خدماتنا'}</span>
               </Link>
             </div>
           </div>

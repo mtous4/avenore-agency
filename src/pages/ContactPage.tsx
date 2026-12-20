@@ -1,15 +1,25 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Globe, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { FAQS, REGIONS, SERVICES, type Lang } from '../data/avenoreData';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [brand, setBrand] = useState('');
   const [region, setRegion] = useState('Jordan');
   const [service, setService] = useState(SERVICES[0].title.en);
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  usePageSeo({
+    lang,
+    titleEn: 'Contact Us — Start a Project | Avenore Agency',
+    titleAr: 'تواصل معنا — ابدأ مشروعك | وكالة أفينور',
+    descEn: 'Get in touch with Avenore Agency via email, WhatsApp, or submit your project brief.',
+    descAr: 'تواصل مع وكالة أفينور عبر البريد الإلكتروني أو واتساب أو أرسل تفاصيل مشروعك.',
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,7 +76,7 @@ export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
                     href={`mailto:Avenore00@gmail.com?subject=${encodeURIComponent(
                       `Project Brief: ${brand || 'New Client'} (${service})`
                     )}&body=${encodeURIComponent(
-                      `Name: ${name}\nEmail: ${email}\nBrand: ${brand}\nMarket: ${region}\nService: ${service}\n\nNotes:\n${notes}`
+                      `Name: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nBrand: ${brand}\nMarket: ${region}\nService: ${service}\n\nNotes:\n${notes}`
                     )}`}
                     className="inline-flex items-center gap-2 px-6 h-12 rounded-full avenore-card-gradient text-white text-sm font-semibold"
                   >
@@ -106,24 +116,33 @@ export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <input
+                    required
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder={lang === 'en' ? 'Phone / WhatsApp (+962...)' : 'رقم الهاتف / واتساب'}
+                    dir="ltr"
+                    className="w-full h-12 px-4 rounded-xl bg-white border border-[#430DFF]/15 focus:border-[#430DFF] focus:outline-none text-sm"
+                  />
+                  <input
                     value={brand}
                     onChange={(e) => setBrand(e.target.value)}
                     placeholder={lang === 'en' ? 'Brand / Company' : 'اسم العلامة أو الشركة'}
                     className="w-full h-12 px-4 rounded-xl bg-white border border-[#430DFF]/15 focus:border-[#430DFF] focus:outline-none text-sm"
                   />
-                  <select
-                    value={region}
-                    onChange={(e) => setRegion(e.target.value)}
-                    className="w-full h-12 px-4 rounded-xl bg-white border border-[#430DFF]/15 focus:border-[#430DFF] focus:outline-none text-sm"
-                  >
-                    {REGIONS.map((r) => (
-                      <option key={r.code} value={r.country.en}>
-                        {r.country[lang]}
-                      </option>
-                    ))}
-                    <option value="Other">{lang === 'en' ? 'Other' : 'أخرى'}</option>
-                  </select>
                 </div>
+                <select
+                  value={region}
+                  onChange={(e) => setRegion(e.target.value)}
+                  className="w-full h-12 px-4 rounded-xl bg-white border border-[#430DFF]/15 focus:border-[#430DFF] focus:outline-none text-sm"
+                >
+                  {REGIONS.map((r) => (
+                    <option key={r.code} value={r.country.en}>
+                      {r.country[lang]}
+                    </option>
+                  ))}
+                  <option value="Other">{lang === 'en' ? 'Other' : 'أخرى'}</option>
+                </select>
                 <select
                   value={service}
                   onChange={(e) => setService(e.target.value)}
@@ -169,6 +188,15 @@ export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
               >
                 <Mail className="w-5 h-5 text-[#00F6FF]" />
                 <span className="text-sm font-medium">Avenore00@gmail.com</span>
+              </a>
+              <a
+                href="https://wa.me/962790000000"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/12 hover:bg-white/20 transition-colors"
+              >
+                <Phone className="w-5 h-5 text-[#00F6FF]" />
+                <span className="text-sm font-medium" dir="ltr">WhatsApp • +962 79 000 0000</span>
               </a>
               <a
                 href="https://avenoreagency.com"

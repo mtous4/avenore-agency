@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { CLIENTS, type Lang } from '../data/avenoreData';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 interface ClientsPageProps {
   lang: Lang;
@@ -9,6 +10,14 @@ interface ClientsPageProps {
 
 export const ClientsPage: React.FC<ClientsPageProps> = ({ lang, onOpenBrief }) => {
   const [sector, setSector] = useState<'all' | 'fnb' | 'tech' | 'health' | 'retail'>('all');
+
+  usePageSeo({
+    lang,
+    titleEn: 'Our Clients & Partners | Avenore Agency',
+    titleAr: 'عملاؤنا وشركاء النجاح | وكالة أفينور',
+    descEn: 'Explore brands across dining, healthcare, software, and retail partnering with Avenore Agency.',
+    descAr: 'تعرّف على العلامات التجارية التي تثق بأفينور في المطاعم، الرعاية الصحية، التقنية، والتجزئة.',
+  });
 
   const filtered = useMemo(() => {
     if (sector === 'all') return CLIENTS;

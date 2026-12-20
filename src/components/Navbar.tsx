@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Globe, Menu, X } from 'lucide-react';
 import { AvenoreLogo } from './BrandAssets';
-import { SERVICES, type Lang } from '../data/avenoreData';
+import { lp, SERVICES, type Lang } from '../data/avenoreData';
 
 interface NavbarProps {
   lang: Lang;
@@ -16,10 +16,11 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
   const navigate = useNavigate();
 
   const navLinks = [
-    { to: '/work', label: { en: 'Work', ar: 'أعمالنا' } },
-    { to: '/clients', label: { en: 'Clients', ar: 'عملاؤنا' } },
-    { to: '/about', label: { en: 'About', ar: 'من نحن' } },
-    { to: '/contact', label: { en: 'Contact', ar: 'تواصل معنا' } },
+    { to: lp('/work', lang), label: { en: 'Work', ar: 'أعمالنا' } },
+    { to: lp('/clients', lang), label: { en: 'Clients', ar: 'عملاؤنا' } },
+    { to: lp('/blog', lang), label: { en: 'Blog', ar: 'المدونة' } },
+    { to: lp('/about', lang), label: { en: 'About', ar: 'من نحن' } },
+    { to: lp('/contact', lang), label: { en: 'Contact', ar: 'تواصل معنا' } },
   ];
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -30,12 +31,12 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
   return (
     <header className="sticky top-0 z-50 w-full px-4 sm:px-8 pt-4 sm:pt-5 pointer-events-none">
       <div className="pointer-events-auto mx-auto max-w-[1440px] rounded-full bg-white/94 backdrop-blur-xl border border-[#430DFF]/10 shadow-[0_12px_40px_-12px_rgba(67,13,255,0.14)] px-4 sm:px-7 h-[68px] flex items-center justify-between gap-4">
-        <Link to="/" aria-label="Avenore Agency Home" className="shrink-0">
+        <Link to={lp('/', lang)} aria-label="Avenore Agency Home" className="shrink-0">
           <AvenoreLogo className="h-9 sm:h-11" />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium">
-          <NavLink to="/" end className={linkClass}>
+        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
+          <NavLink to={lp('/', lang)} end className={linkClass}>
             {lang === 'en' ? 'Home' : 'الرئيسية'}
           </NavLink>
 
@@ -45,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
             onMouseLeave={() => setServicesOpen(false)}
           >
             <NavLink
-              to="/services"
+              to={lp('/services', lang)}
               className={({ isActive }) =>
                 `inline-flex items-center gap-1 py-2 transition-colors ${
                   isActive
@@ -63,17 +64,17 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
             </NavLink>
 
             {servicesOpen && (
-              <div className="absolute top-full start-0 pt-2 w-[350px]">
-                <div className="rounded-3xl bg-white border border-[#430DFF]/12 shadow-[0_24px_60px_-15px_rgba(20,5,66,0.24)] p-3 grid gap-1">
+              <div className="absolute top-full start-0 pt-2 w-[360px]">
+                <div className="rounded-3xl bg-white border border-[#430DFF]/12 shadow-[0_24px_60px_-15px_rgba(20,5,66,0.24)] p-3 grid gap-1 max-h-[75vh] overflow-y-auto">
                   {SERVICES.map((svc) => (
                     <button
                       key={svc.num}
                       type="button"
                       onClick={() => {
                         setServicesOpen(false);
-                        navigate(`/services?focus=${svc.slug}`);
+                        navigate(lp(`/services/${svc.slug}`, lang));
                       }}
-                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl hover:bg-[#430DFF]/6 transition-colors group text-start cursor-pointer"
+                      className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-2xl hover:bg-[#430DFF]/6 transition-colors group text-start cursor-pointer"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span className="font-mono-label text-[11px] text-[#430DFF] font-semibold">
@@ -87,11 +88,11 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
                     </button>
                   ))}
                   <Link
-                    to="/services"
+                    to={lp('/services', lang)}
                     onClick={() => setServicesOpen(false)}
                     className="mt-1 px-3.5 py-2.5 rounded-2xl avenore-card-gradient text-white text-xs font-semibold flex items-center justify-between"
                   >
-                    <span>{lang === 'en' ? 'View All 9 Services' : 'عرض جميع الخدمات (09)'}</span>
+                    <span>{lang === 'en' ? 'View All 10 Services' : 'عرض جميع الخدمات (10)'}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#00F6FF]" />
                   </Link>
                 </div>
@@ -140,18 +141,18 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
       {mobileOpen && (
         <div className="pointer-events-auto lg:hidden mt-3 mx-auto max-w-[1440px] rounded-3xl bg-white border border-[#430DFF]/12 shadow-2xl p-5 flex flex-col gap-3">
           <Link
-            to="/"
+            to={lp('/', lang)}
             onClick={() => setMobileOpen(false)}
             className="py-2 text-base font-medium border-b border-[#140836]/8"
           >
             {lang === 'en' ? 'Home' : 'الرئيسية'}
           </Link>
           <Link
-            to="/services"
+            to={lp('/services', lang)}
             onClick={() => setMobileOpen(false)}
             className="py-2 text-base font-medium border-b border-[#140836]/8"
           >
-            {lang === 'en' ? 'Services (09)' : 'خدماتنا (09)'}
+            {lang === 'en' ? 'Services (10)' : 'خدماتنا (10)'}
           </Link>
           {navLinks.map((item) => (
             <Link

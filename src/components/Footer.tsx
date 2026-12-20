@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Globe, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { AvenoreLogo, FluidPattern } from './BrandAssets';
-import { SERVICES, type Lang } from '../data/avenoreData';
+import { lp, SERVICES, type Lang } from '../data/avenoreData';
 
 interface FooterProps {
   lang: Lang;
@@ -43,10 +43,10 @@ export const Footer: React.FC<FooterProps> = ({ lang, onOpenBrief }) => (
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
                 <Link
-                  to="/services"
+                  to={lp('/services/paid-advertising', lang)}
                   className="inline-flex items-center gap-2 px-6 h-13 rounded-full border border-white/30 text-white text-sm sm:text-base font-medium hover:bg-white/10 transition-colors"
                 >
-                  <span>{lang === 'en' ? 'Browse Services' : 'تصفح الخدمات'}</span>
+                  <span>{lang === 'en' ? 'Google & Meta Ads' : 'الإعلانات الممولة'}</span>
                 </Link>
               </div>
             </div>
@@ -81,6 +81,19 @@ export const Footer: React.FC<FooterProps> = ({ lang, onOpenBrief }) => (
                     </span>
                     <span className="font-medium text-[#430DFF]">Avenore00@gmail.com</span>
                   </a>
+                  <a
+                    href="https://wa.me/962790000000"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3 p-3 rounded-2xl bg-[#F7F4FF] hover:bg-[#430DFF]/10 transition-colors"
+                  >
+                    <span className="w-8 h-8 rounded-xl bg-[#430DFF] text-white flex items-center justify-center">
+                      <Phone className="w-4 h-4" />
+                    </span>
+                    <span className="font-medium text-[#430DFF]" dir="ltr">
+                      WhatsApp • +962 79 000 0000
+                    </span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -97,8 +110,8 @@ export const Footer: React.FC<FooterProps> = ({ lang, onOpenBrief }) => (
             <AvenoreLogo dark className="h-12" />
             <p className="text-sm text-white/70 max-w-sm leading-relaxed">
               {lang === 'en'
-                ? 'A full-service marketing agency connecting strategy, branding, content, web development, and AI automation across Jordan, Saudi Arabia, UAE, and Egypt.'
-                : 'وكالة تسويق متكاملة تجمع بين الاستراتيجية، الهوية، المحتوى، تطوير المواقع، وأتمتة الذكاء الاصطناعي في الأردن، السعودية، الإمارات، ومصر.'}
+                ? 'A full-service marketing agency connecting strategy, branding, content, paid media, web development, and AI automation across Jordan, Saudi Arabia, UAE, and Egypt.'
+                : 'وكالة تسويق متكاملة تجمع بين الاستراتيجية، الهوية، المحتوى، الإعلانات الممولة، تطوير المواقع، وأتمتة الذكاء الاصطناعي في الأردن، السعودية، الإمارات، ومصر.'}
             </p>
           </div>
 
@@ -107,13 +120,18 @@ export const Footer: React.FC<FooterProps> = ({ lang, onOpenBrief }) => (
               {lang === 'en' ? 'Services' : 'الخدمات'}
             </h4>
             <ul className="space-y-2 text-sm text-white/75">
-              {SERVICES.slice(0, 6).map((s) => (
+              {SERVICES.slice(0, 7).map((s) => (
                 <li key={s.num}>
-                  <Link to={`/services?focus=${s.slug}`} className="hover:text-[#00F6FF] transition-colors">
+                  <Link to={lp(`/services/${s.slug}`, lang)} className="hover:text-[#00F6FF] transition-colors">
                     {s.title[lang]}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to={lp('/services/paid-advertising', lang)} className="text-[#00F6FF] font-medium hover:underline">
+                  {SERVICES[9].title[lang]}
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -123,22 +141,27 @@ export const Footer: React.FC<FooterProps> = ({ lang, onOpenBrief }) => (
             </h4>
             <ul className="space-y-2 text-sm text-white/75">
               <li>
-                <Link to="/about" className="hover:text-[#00F6FF] transition-colors">
+                <Link to={lp('/about', lang)} className="hover:text-[#00F6FF] transition-colors">
                   {lang === 'en' ? 'About Avenore' : 'من نحن'}
                 </Link>
               </li>
               <li>
-                <Link to="/work" className="hover:text-[#00F6FF] transition-colors">
+                <Link to={lp('/work', lang)} className="hover:text-[#00F6FF] transition-colors">
                   {lang === 'en' ? 'Case Studies & Work' : 'أعمالنا ودراسات الحالة'}
                 </Link>
               </li>
               <li>
-                <Link to="/clients" className="hover:text-[#00F6FF] transition-colors">
+                <Link to={lp('/blog', lang)} className="hover:text-[#00F6FF] transition-colors">
+                  {lang === 'en' ? 'Blog & Insights' : 'المدونة والمقالات'}
+                </Link>
+              </li>
+              <li>
+                <Link to={lp('/clients', lang)} className="hover:text-[#00F6FF] transition-colors">
                   {lang === 'en' ? 'Our Clients' : 'عملاؤنا'}
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#00F6FF] transition-colors">
+                <Link to={lp('/contact', lang)} className="hover:text-[#00F6FF] transition-colors">
                   {lang === 'en' ? 'Contact Us' : 'تواصل معنا'}
                 </Link>
               </li>

@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Camera, Sparkles, Video } from 'lucide-react';
-import { WORK_CASES, type Lang } from '../data/avenoreData';
+import { lp, WORK_CASES, type Lang } from '../data/avenoreData';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 interface WorkPageProps {
   lang: Lang;
@@ -9,6 +11,14 @@ interface WorkPageProps {
 
 export const WorkPage: React.FC<WorkPageProps> = ({ lang, onOpenBrief }) => {
   const [sector, setSector] = useState<'all' | 'fnb' | 'tech' | 'health' | 'retail'>('all');
+
+  usePageSeo({
+    lang,
+    titleEn: 'Case Studies & Portfolio | Avenore Agency',
+    titleAr: 'أعمالنا ودراسات الحالة | وكالة أفينور',
+    descEn: 'Detailed marketing, web development, paid advertising, and AI automation case studies across MENA.',
+    descAr: 'دراسات حالة تفصيلية في التسويق، المواقع، الإعلانات الممولة، وأتمتة الذكاء الاصطناعي.',
+  });
 
   const filtered = useMemo(() => {
     if (sector === 'all') return WORK_CASES;
@@ -114,14 +124,22 @@ export const WorkPage: React.FC<WorkPageProps> = ({ lang, onOpenBrief }) => {
                       {cs.metricLabel[lang]}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenBrief(cs.category[lang])}
-                    className="inline-flex items-center gap-2 px-5 h-11 rounded-full avenore-card-gradient text-white text-xs sm:text-sm font-semibold hover:brightness-110 transition-all cursor-pointer"
-                  >
-                    <span>{lang === 'en' ? 'Build Similar Result' : 'اطلب نتيجة مماثلة'}</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#00F6FF]" />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      to={lp(`/work/${cs.id}`, lang)}
+                      className="inline-flex items-center gap-1.5 px-4 h-11 rounded-full border border-[#430DFF]/25 text-[#430DFF] text-xs sm:text-sm font-semibold hover:bg-[#430DFF]/8 transition-colors"
+                    >
+                      <span>{lang === 'en' ? 'Case Study' : 'التفاصيل'}</span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => onOpenBrief(cs.category[lang])}
+                      className="inline-flex items-center gap-2 px-5 h-11 rounded-full avenore-card-gradient text-white text-xs sm:text-sm font-semibold hover:brightness-110 transition-all cursor-pointer"
+                    >
+                      <span>{lang === 'en' ? 'Start Similar' : 'اطلب مماثلاً'}</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#00F6FF]" />
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}

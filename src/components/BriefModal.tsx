@@ -18,6 +18,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [brand, setBrand] = useState('');
   const [region, setRegion] = useState('Jordan');
   const [service, setService] = useState(initialService || SERVICES[0].title.en);
@@ -85,7 +86,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                 href={`mailto:Avenore00@gmail.com?subject=${encodeURIComponent(
                   `Project Brief: ${brand || 'New Client'} (${service})`
                 )}&body=${encodeURIComponent(
-                  `Name: ${name}\nEmail: ${email}\nBrand: ${brand}\nMarket: ${region}\nService: ${service}\n\nNotes:\n${notes}`
+                  `Name: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nBrand: ${brand}\nMarket: ${region}\nService: ${service}\n\nNotes:\n${notes}`
                 )}`}
                 className="inline-flex items-center gap-2 px-6 h-12 rounded-full avenore-card-gradient text-white text-sm font-medium shadow-lg"
               >
@@ -138,6 +139,20 @@ export const BriefModal: React.FC<BriefModalProps> = ({
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-[#0B0B14]/70 mb-1.5">
+                  {lang === 'en' ? 'Phone / WhatsApp' : 'رقم الهاتف / واتساب'}
+                </label>
+                <input
+                  required
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+962 7X XXX XXXX"
+                  dir="ltr"
+                  className="w-full h-11 px-4 rounded-xl border border-[#0B0B14]/12 focus:border-[#430DFF] focus:outline-none text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-[#0B0B14]/70 mb-1.5">
                   {lang === 'en' ? 'Brand / Company' : 'اسم العلامة أو الشركة'}
                 </label>
                 <input
@@ -147,23 +162,24 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                   className="w-full h-11 px-4 rounded-xl border border-[#0B0B14]/12 focus:border-[#430DFF] focus:outline-none text-sm"
                 />
               </div>
-              <div>
-                <label className="block text-xs font-semibold text-[#0B0B14]/70 mb-1.5">
-                  {lang === 'en' ? 'Market' : 'السوق / الدولة'}
-                </label>
-                <select
-                  value={region}
-                  onChange={(e) => setRegion(e.target.value)}
-                  className="w-full h-11 px-4 rounded-xl border border-[#0B0B14]/12 focus:border-[#430DFF] focus:outline-none text-sm bg-white"
-                >
-                  {REGIONS.map((r) => (
-                    <option key={r.code} value={r.country.en}>
-                      {r.country[lang]}
-                    </option>
-                  ))}
-                  <option value="Other">{lang === 'en' ? 'Other' : 'أخرى'}</option>
-                </select>
-              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-[#0B0B14]/70 mb-1.5">
+                {lang === 'en' ? 'Market' : 'السوق / الدولة'}
+              </label>
+              <select
+                value={region}
+                onChange={(e) => setRegion(e.target.value)}
+                className="w-full h-11 px-4 rounded-xl border border-[#0B0B14]/12 focus:border-[#430DFF] focus:outline-none text-sm bg-white"
+              >
+                {REGIONS.map((r) => (
+                  <option key={r.code} value={r.country.en}>
+                    {r.country[lang]}
+                  </option>
+                ))}
+                <option value="Other">{lang === 'en' ? 'Other' : 'أخرى'}</option>
+              </select>
             </div>
 
             <div>

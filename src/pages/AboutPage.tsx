@@ -2,9 +2,18 @@ import React, { useState } from 'react';
 import { ArrowRight, Compass, Cpu, Eye, Gem, Lightbulb, MapPin, Target } from 'lucide-react';
 import { AvenoreMark } from '../components/BrandAssets';
 import { REGIONS, ROADMAP, type Lang } from '../data/avenoreData';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 export const AboutPage: React.FC<{ lang: Lang }> = ({ lang }) => {
   const [activeRegion, setActiveRegion] = useState(REGIONS[0].code);
+
+  usePageSeo({
+    lang,
+    titleEn: 'About Avenore — Strategy, Creativity & Technology',
+    titleAr: 'من نحن — وكالة أفينور للتسويق المتكامل',
+    descEn: 'Learn about Avenore mission, vision, values, 4-step workflow, and regional presence in Jordan, KSA, UAE, and Egypt.',
+    descAr: 'تعرف على رسالة ورؤية وقيم أفينور، آلية العمل المنهجية، وتواجدنا في الأردن والسعودية والإمارات ومصر.',
+  });
 
   return (
     <div className="bg-white">
