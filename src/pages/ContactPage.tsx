@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Globe, Mail, MapPin, Phone } from 'lucide-react';
-import { FAQS, REGIONS, SERVICES, type Lang } from '../data/avenoreData';
+import type { Lang } from '../data/avenoreData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 
 export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
+  const { content } = useSiteContent();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [brand, setBrand] = useState('');
   const [region, setRegion] = useState('Jordan');
-  const [service, setService] = useState(SERVICES[0].title.en);
+  const [service, setService] = useState(content.services[0]?.title.en || '');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -36,13 +38,11 @@ export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
           <h1 className="mt-5 font-display text-[clamp(2.5rem,5.5vw,4.8rem)] font-bold uppercase leading-[0.96] tracking-[-0.03em] max-w-4xl">
             {lang === 'en' ? (
               <>
-                START A{' '}
-                <span className="text-[#00F6FF]">PROJECT.</span>
+                START A <span className="text-[#00F6FF]">PROJECT.</span>
               </>
             ) : (
               <>
-                ابدأ مشروعك{' '}
-                <span className="text-[#00F6FF]">معنا.</span>
+                ابدأ مشروعك <span className="text-[#00F6FF]">معنا.</span>
               </>
             )}
           </h1>
@@ -56,7 +56,6 @@ export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
 
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 grid lg:grid-cols-12 gap-10 items-start">
-          {/* Left Form */}
           <div className="lg:col-span-7 rounded-[32px] bg-[#F7F4FF] border border-[#430DFF]/12 p-7 sm:p-10">
             {submitted ? (
               <div className="py-10 text-center space-y-4">
@@ -68,12 +67,12 @@ export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
                 </h2>
                 <p className="text-sm text-[#140836]/70 max-w-md mx-auto">
                   {lang === 'en'
-                    ? 'Click below to send your project brief directly to Avenore00@gmail.com.'
-                    : 'اضغط أدناه لإرسال التفاصيل مباشرة إلى البريد الرسمي Avenore00@gmail.com.'}
+                    ? `Click below to send your project brief directly to ${content.contact.email}.`
+                    : `اضغط أدناه لإرسال التفاصيل مباشرة إلى البريد الرسمي ${content.contact.email}.`}
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
                   <a
-                    href={`mailto:Avenore00@gmail.com?subject=${encodeURIComponent(
+                    href={`mailto:${content.contact.email}?subject=${encodeURIComponent(
                       `Project Brief: ${brand || 'New Client'} (${service})`
                     )}&body=${encodeURIComponent(
                       `Name: ${name}\nEmail: ${email}\nPhone/WhatsApp: ${phone}\nBrand: ${brand}\nMarket: ${region}\nService: ${service}\n\nNotes:\n${notes}`
@@ -136,7 +135,7 @@ export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
                   onChange={(e) => setRegion(e.target.value)}
                   className="w-full h-12 px-4 rounded-xl bg-white border border-[#430DFF]/15 focus:border-[#430DFF] focus:outline-none text-sm"
                 >
-                  {REGIONS.map((r) => (
+                  {content.regionsSection.regions.map((r) => (
                     <option key={r.code} value={r.country.en}>
                       {r.country[lang]}
                     </option>
@@ -148,8 +147,8 @@ export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
                   onChange={(e) => setService(e.target.value)}
                   className="w-full h-12 px-4 rounded-xl bg-white border border-[#430DFF]/15 focus:border-[#430DFF] focus:outline-none text-sm"
                 >
-                  {SERVICES.map((s) => (
-                    <option key={s.num} value={s.title[lang]}>
+                  {content.services.map((s) => (
+                    <option key={s.slug} value={s.title[lang]}>
                       {s.num} — {s.title[lang]}
                     </option>
                   ))}
@@ -176,40 +175,39 @@ export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
             )}
           </div>
 
-          {/* Right Direct Info + FAQs */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-[28px] avenore-card-gradient text-white p-7 space-y-4">
               <h3 className="font-display text-xl font-bold">
                 {lang === 'en' ? 'Direct Channels' : 'التواصل المباشر'}
               </h3>
               <a
-                href="mailto:Avenore00@gmail.com"
+                href={`mailto:${content.contact.email}`}
                 className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/12 hover:bg-white/20 transition-colors"
               >
                 <Mail className="w-5 h-5 text-[#00F6FF]" />
-                <span className="text-sm font-medium">Avenore00@gmail.com</span>
+                <span className="text-sm font-medium">{content.contact.email}</span>
               </a>
               <a
-                href="https://wa.me/962790000000"
+                href={content.contact.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/12 hover:bg-white/20 transition-colors"
               >
                 <Phone className="w-5 h-5 text-[#00F6FF]" />
-                <span className="text-sm font-medium" dir="ltr">WhatsApp • +962 79 000 0000</span>
+                <span className="text-sm font-medium" dir="ltr">WhatsApp • {content.contact.phone}</span>
               </a>
               <a
-                href="https://avenoreagency.com"
+                href={content.contact.websiteUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/12 hover:bg-white/20 transition-colors"
               >
                 <Globe className="w-5 h-5 text-[#00F6FF]" />
-                <span className="text-sm font-medium">Avenoreagency.com</span>
+                <span className="text-sm font-medium">{content.contact.website}</span>
               </a>
               <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/12">
                 <MapPin className="w-5 h-5 text-[#00F6FF]" />
-                <span className="text-sm font-medium">Jordan | Saudi Arabia | UAE | Egypt</span>
+                <span className="text-sm font-medium">{content.contact.markets}</span>
               </div>
             </div>
 
@@ -217,9 +215,9 @@ export const ContactPage: React.FC<{ lang: Lang }> = ({ lang }) => {
               <h3 className="font-display text-lg font-bold text-[#140836]">
                 {lang === 'en' ? 'Frequently Asked Questions' : 'الأسئلة الشائعة'}
               </h3>
-              {FAQS.map((faq) => (
+              {content.faqs.map((faq, i) => (
                 <div
-                  key={faq.q.en}
+                  key={i}
                   className="rounded-2xl bg-[#F7F4FF] border border-[#430DFF]/10 p-5"
                 >
                   <h4 className="font-display text-sm font-bold text-[#140836]">{faq.q[lang]}</h4>

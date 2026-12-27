@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowUpRight,
   Bot,
@@ -12,7 +13,8 @@ import {
   Workflow,
 } from 'lucide-react';
 import { FluidPattern } from './BrandAssets';
-import { REGIONS, ROADMAP, SERVICES, type Lang } from '../data/avenoreData';
+import { lp, type Lang } from '../data/avenoreData';
+import { useSiteContent } from '../context/SiteContentContext';
 
 interface Props {
   lang: Lang;
@@ -20,16 +22,18 @@ interface Props {
 }
 
 export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) => {
-  const [activeRegion, setActiveRegion] = useState(REGIONS[0].code);
+  const { content } = useSiteContent();
+  const { services, digitalSection, studioSection, processSection, regionsSection } = content;
+  const [activeRegion, setActiveRegion] = useState(regionsSection.regions[0]?.code || 'JO');
 
   return (
     <>
-      {/* SERVICES BENTO GRID (01 - 09 + CTA CARD) */}
+      {/* SERVICES BENTO GRID */}
       <section id="services" className="py-20 sm:py-28 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
             <div className="max-w-3xl">
-              <span className="inline-flex items-center px-3.5 py-1 rounded-full border border-[#0B0B14]/12 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#430DFF]">
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full border border-[#430DFF]/15 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#430DFF]">
                 {lang === 'en' ? 'Our Services' : 'خدماتنا'}
               </span>
               <h2 className="mt-4 font-display text-[clamp(2.2rem,4.6vw,4rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-[#140836]">
@@ -47,7 +51,7 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base text-[#0B0B14]/68 max-w-md">
+            <p className="text-sm sm:text-base text-[#140836]/70 max-w-md">
               {lang === 'en'
                 ? 'Integrated marketing and technology solutions that strengthen your presence, communicate your value, and convert attention into growth.'
                 : 'حلول تسويقية وتقنية متكاملة تعزز حضورك الرقمي، توصل قيمتك بوضوح، وتحوّل التفاعل إلى نمو حقيقي.'}
@@ -55,49 +59,46 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {SERVICES.map((svc) => (
-              <button
-                key={svc.num}
-                type="button"
-                onClick={() => onOpenBrief(svc.title[lang])}
-                className="group text-start rounded-[28px] bg-[#F6F8FC] border border-[#0B0B14]/8 p-7 flex flex-col justify-between min-h-[210px] hover:bg-white hover:border-[#430DFF]/45 hover:shadow-[0_22px_50px_-15px_rgba(67,13,255,0.18)] transition-all cursor-pointer"
+            {services.map((svc) => (
+              <Link
+                key={svc.slug}
+                to={lp(`/services/${svc.slug}`, lang)}
+                className="group text-start rounded-[28px] bg-[#F7F4FF] border border-[#430DFF]/10 p-7 flex flex-col justify-between min-h-[210px] hover:bg-white hover:border-[#430DFF]/45 hover:shadow-[0_22px_50px_-15px_rgba(67,13,255,0.18)] transition-all"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono-label text-xs font-semibold text-[#430DFF] bg-[#430DFF]/8 px-3 py-1 rounded-full">
                     {svc.num}
                   </span>
-                  <span className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[#0B0B14]/45">
+                  <span className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[#140836]/50">
                     {svc.tag[lang]}
                   </span>
                 </div>
 
                 <div className="mt-6">
-                  <h3 className="font-display text-xl font-semibold text-[#0B0B14] group-hover:text-[#430DFF] transition-colors">
+                  <h3 className="font-display text-xl font-bold text-[#140836] group-hover:text-[#430DFF] transition-colors">
                     {svc.title[lang]}
                   </h3>
-                  <p className="text-sm text-[#0B0B14]/68 mt-2 leading-relaxed">
+                  <p className="text-sm text-[#140836]/70 mt-2 leading-relaxed">
                     {svc.desc[lang]}
                   </p>
                 </div>
 
                 <div className="mt-5 flex justify-end">
-                  <span className="w-9 h-9 rounded-full bg-white border border-[#0B0B14]/10 flex items-center justify-center text-[#0B0B14]/60 group-hover:bg-[#430DFF] group-hover:text-white group-hover:border-[#430DFF] transition-colors">
+                  <span className="w-9 h-9 rounded-full bg-white border border-[#430DFF]/12 flex items-center justify-center text-[#140836]/60 group-hover:bg-[#430DFF] group-hover:text-white group-hover:border-[#430DFF] transition-colors">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </div>
-              </button>
+              </Link>
             ))}
 
-            {/* Trifid-inspired 10th Solid CTA Bento Card */}
+            {/* Solid CTA Bento Card */}
             <div className="sm:col-span-2 lg:col-span-3 rounded-[28px] avenore-card-gradient text-white p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6 shadow-[0_24px_60px_-15px_rgba(67,13,255,0.45)]">
               <div className="max-w-xl">
                 <span className="font-mono-label text-xs uppercase tracking-[0.18em] text-[#00F6FF]">
                   + {lang === 'en' ? 'Custom Growth Plan' : 'خطة مخصصة لعلامتك'}
                 </span>
-                <h3 className="font-display text-2xl sm:text-3xl font-medium mt-2">
-                  {lang === 'en'
-                    ? 'Not sure where to start?'
-                    : 'غير متأكد من أين تبدأ؟'}
+                <h3 className="font-display text-2xl sm:text-3xl font-bold mt-2">
+                  {lang === 'en' ? 'Not sure where to start?' : 'غير متأكد من أين تبدأ؟'}
                 </h3>
                 <p className="text-sm sm:text-base text-white/85 mt-2">
                   {lang === 'en'
@@ -108,7 +109,7 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
               <button
                 type="button"
                 onClick={() => onOpenBrief()}
-                className="inline-flex items-center gap-2 px-7 h-13 rounded-full bg-[#00F6FF] text-[#0B0B14] text-sm sm:text-base font-semibold hover:bg-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 h-13 rounded-full bg-[#00F6FF] text-[#140542] text-sm sm:text-base font-bold hover:bg-white transition-colors cursor-pointer"
               >
                 <span>{lang === 'en' ? 'Start a Project' : 'ابدأ مشروعك'}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -129,109 +130,112 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
             <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00F6FF]/12 border border-[#00F6FF]/25 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#00F6FF]">
                 <Cpu className="w-3.5 h-3.5" />
-                <span>{lang === 'en' ? 'Digital & AI Systems' : 'التحول الرقمي والذكاء الاصطناعي'}</span>
+                <span>{digitalSection.eyebrow[lang]}</span>
               </span>
               <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em]">
-                {lang === 'en' ? (
-                  <>
-                    TURN DIGITAL POTENTIAL INTO{' '}
-                    <span className="text-[#00F6FF]">BUSINESS VALUE.</span>
-                  </>
-                ) : (
-                  <>
-                    حوّل حضورك الرقمي إلى{' '}
-                    <span className="text-[#00F6FF]">قيمة حقيقية للأعمال.</span>
-                  </>
-                )}
+                {digitalSection.titleMain[lang]}{' '}
+                <span className="text-[#00F6FF]">{digitalSection.titleHighlight[lang]}</span>
               </h2>
             </div>
 
-            <p className="lg:col-span-5 text-sm sm:text-base text-white/70 leading-relaxed">
-              {lang === 'en'
-                ? 'Your digital presence should do more than look professional. It should support your business goals, simplify customer journeys, and make your marketing work more effectively.'
-                : 'حضورك الرقمي يجب أن يتجاوز المظهر الجميل؛ عليه أن يدعم أهدافك، يبسّط رحلة العميل، ويضاعف كفاءة تسويقك.'}
+            <p className="lg:col-span-5 text-sm sm:text-base text-white/75 leading-relaxed">
+              {digitalSection.description[lang]}
             </p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6">
             {/* Website Design & Development Card */}
             <div className="rounded-[32px] bg-[#1D0959] border border-white/12 p-7 sm:p-9 flex flex-col justify-between hover:border-[#00F6FF]/55 transition-colors">
-              {/* UI Wireframe Graphic */}
-              <div className="rounded-2xl bg-[#110438] border border-white/12 p-5 mb-7">
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#00F6FF]" />
-                  <div className="ms-3 h-5 flex-1 rounded-full bg-white/5" />
+              {digitalSection.webImage ? (
+                <div className="rounded-2xl overflow-hidden border border-white/12 mb-7 h-44 bg-[#110438]">
+                  <img
+                    src={digitalSection.webImage}
+                    alt={digitalSection.webTitle[lang]}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <div className="grid grid-cols-12 gap-3 items-center">
-                  <div className="col-span-7 space-y-2.5">
-                    <div className="h-3 w-4/5 rounded-full bg-white/20" />
-                    <div className="h-2.5 w-full rounded-full bg-white/10" />
-                    <div className="h-2.5 w-2/3 rounded-full bg-white/10" />
-                    <div className="pt-2">
-                      <span className="inline-block h-7 w-24 rounded-full avenore-card-gradient" />
+              ) : (
+                <div className="rounded-2xl bg-[#110438] border border-white/12 p-5 mb-7">
+                  <div className="flex items-center gap-2 mb-4">
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#00F6FF]" />
+                    <div className="ms-3 h-5 flex-1 rounded-full bg-white/5" />
+                  </div>
+                  <div className="grid grid-cols-12 gap-3 items-center">
+                    <div className="col-span-7 space-y-2.5">
+                      <div className="h-3 w-4/5 rounded-full bg-white/20" />
+                      <div className="h-2.5 w-full rounded-full bg-white/10" />
+                      <div className="h-2.5 w-2/3 rounded-full bg-white/10" />
+                      <div className="pt-2">
+                        <span className="inline-block h-7 w-24 rounded-full avenore-card-gradient" />
+                      </div>
+                    </div>
+                    <div className="col-span-5 h-24 rounded-xl bg-gradient-to-br from-[#430DFF]/40 to-[#00F6FF]/20 border border-[#00F6FF]/30 flex items-center justify-center">
+                      <Globe className="w-8 h-8 text-[#00F6FF]" />
                     </div>
                   </div>
-                  <div className="col-span-5 h-24 rounded-xl bg-gradient-to-br from-[#430DFF]/40 to-[#00F6FF]/20 border border-[#00F6FF]/30 flex items-center justify-center">
-                    <Globe className="w-8 h-8 text-[#00F6FF]" />
-                  </div>
                 </div>
-              </div>
+              )}
 
               <div>
-                <span className="inline-flex items-center gap-2 font-mono-label text-xs uppercase tracking-[0.14em] text-[#1AB9FF]">
+                <span className="inline-flex items-center gap-2 font-mono-label text-xs uppercase tracking-[0.14em] text-[#00F6FF]">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>{lang === 'en' ? 'Better Digital Experiences' : 'تجارب رقمية أفضل'}</span>
+                  <span>{digitalSection.webBadge[lang]}</span>
                 </span>
-                <h3 className="font-display text-2xl font-semibold mt-2">
-                  {lang === 'en' ? 'Website Design & Development' : 'تصميم وتطوير المواقع الإلكترونية'}
+                <h3 className="font-display text-2xl font-bold mt-2">
+                  {digitalSection.webTitle[lang]}
                 </h3>
-                <p className="text-sm sm:text-base text-white/70 mt-2 leading-relaxed">
-                  {lang === 'en'
-                    ? 'We build responsive, user-focused websites that strengthen brand credibility, improve the user experience, and guide visitors toward meaningful action.'
-                    : 'نصمم ونطور مواقع متجاوبة تركز على المستخدم، تعزز موثوقية علامتك، وتوجّه الزوار نحو اتخاذ قرار الشراء أو التواصل.'}
+                <p className="text-sm sm:text-base text-white/75 mt-2 leading-relaxed">
+                  {digitalSection.webDesc[lang]}
                 </p>
               </div>
             </div>
 
             {/* AI-Powered Systems & Automation Card */}
             <div className="rounded-[32px] bg-[#1D0959] border border-white/12 p-7 sm:p-9 flex flex-col justify-between hover:border-[#00F6FF]/55 transition-colors">
-              {/* Workflow Diagram Graphic */}
-              <div className="rounded-2xl bg-[#110438] border border-white/12 p-5 mb-7 flex items-center justify-between gap-3">
-                <div className="space-y-3">
-                  <div className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono-label text-white/80">
-                    Lead Capture
+              {digitalSection.aiImage ? (
+                <div className="rounded-2xl overflow-hidden border border-white/12 mb-7 h-44 bg-[#110438]">
+                  <img
+                    src={digitalSection.aiImage}
+                    alt={digitalSection.aiTitle[lang]}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ) : (
+                <div className="rounded-2xl bg-[#110438] border border-white/12 p-5 mb-7 flex items-center justify-between gap-3">
+                  <div className="space-y-3">
+                    <div className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono-label text-white/80">
+                      Lead Capture
+                    </div>
+                    <div className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono-label text-white/80">
+                      CRM Sync
+                    </div>
                   </div>
-                  <div className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono-label text-white/80">
-                    CRM Sync
+                  <div className="w-16 h-16 rounded-2xl avenore-card-gradient flex items-center justify-center shadow-[0_0_30px_rgba(0,246,255,0.35)] shrink-0">
+                    <Bot className="w-8 h-8 text-white" />
+                  </div>
+                  <div className="space-y-3">
+                    <div className="px-3 py-2 rounded-xl bg-[#00F6FF]/10 border border-[#00F6FF]/30 text-xs font-mono-label text-[#00F6FF]">
+                      AI Assistant
+                    </div>
+                    <div className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono-label text-white/80">
+                      Analytics
+                    </div>
                   </div>
                 </div>
-                <div className="w-16 h-16 rounded-2xl avenore-card-gradient flex items-center justify-center shadow-[0_0_30px_rgba(0,246,255,0.35)] shrink-0">
-                  <Bot className="w-8 h-8 text-white" />
-                </div>
-                <div className="space-y-3">
-                  <div className="px-3 py-2 rounded-xl bg-[#00F6FF]/10 border border-[#00F6FF]/30 text-xs font-mono-label text-[#00F6FF]">
-                    AI Assistant
-                  </div>
-                  <div className="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono-label text-white/80">
-                    Analytics
-                  </div>
-                </div>
-              </div>
+              )}
 
               <div>
                 <span className="inline-flex items-center gap-2 font-mono-label text-xs uppercase tracking-[0.14em] text-[#00F6FF]">
                   <Workflow className="w-4 h-4" />
-                  <span>{lang === 'en' ? 'Smarter Business Operations' : 'عمليات تشغيل أذكى'}</span>
+                  <span>{digitalSection.aiBadge[lang]}</span>
                 </span>
-                <h3 className="font-display text-2xl font-semibold mt-2">
-                  {lang === 'en' ? 'AI-Powered Systems & Automation' : 'أنظمة الذكاء الاصطناعي والأتمتة'}
+                <h3 className="font-display text-2xl font-bold mt-2">
+                  {digitalSection.aiTitle[lang]}
                 </h3>
-                <p className="text-sm sm:text-base text-white/70 mt-2 leading-relaxed">
-                  {lang === 'en'
-                    ? 'We connect tools, data, and workflows to reduce repetitive tasks, streamline lead management, and improve operational efficiency.'
-                    : 'نربط الأدوات، البيانات، ومسارات العمل لتقليل المهام المتكررة، تسريع إدارة العملاء المحتملين، ورفع كفاءة التشغيل.'}
+                <p className="text-sm sm:text-base text-white/75 mt-2 leading-relaxed">
+                  {digitalSection.aiDesc[lang]}
                 </p>
               </div>
             </div>
@@ -239,65 +243,50 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
         </div>
       </section>
 
-      {/* CREATIVE SHOWCASE: MAKE YOUR BRAND IMPOSSIBLE TO IGNORE */}
+      {/* CREATIVE SHOWCASE */}
       <section className="py-20 sm:py-24 bg-[#F7F4FF]">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-6">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#430DFF]/10 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#430DFF]">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>{lang === 'en' ? 'Creative Studio' : 'الاستوديو الإبداعي'}</span>
+                <span>{studioSection.eyebrow[lang]}</span>
               </span>
 
               <h2 className="font-display text-[clamp(2.2rem,4.4vw,3.75rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-[#140836]">
-                {lang === 'en' ? (
-                  <>
-                    MAKE YOUR BRAND IMPOSSIBLE TO{' '}
-                    <span className="text-[#430DFF]">IGNORE.</span>
-                  </>
-                ) : (
-                  <>
-                    اجعل علامتك التجارية{' '}
-                    <span className="text-[#430DFF]">مستحيلة التجاهل.</span>
-                  </>
-                )}
+                {studioSection.titleMain[lang]}{' '}
+                <span className="text-[#430DFF]">{studioSection.titleHighlight[lang]}</span>
               </h2>
 
-              <p className="text-base text-[#0B0B14]/72 leading-relaxed">
-                {lang === 'en'
-                  ? 'In a crowded market, the way your brand communicates makes the difference. We create strategic content and professional visuals that capture attention, communicate value, and give your audience a reason to engage.'
-                  : 'في سوق مزدحم، طريقة تواصلك هي الفارق الحقيقي. نصنع محتوى استراتيجياً وصوراً احترافية تخطف الانتباه وتمنح جمهورك سبباً للتفاعل.'}
+              <p className="text-base text-[#140836]/72 leading-relaxed">
+                {studioSection.description[lang]}
               </p>
 
               <div className="space-y-3 pt-2">
-                <div className="rounded-2xl bg-white border border-[#0B0B14]/8 p-5 flex items-start gap-4">
+                <div className="rounded-2xl bg-white border border-[#430DFF]/10 p-5 flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl avenore-card-gradient text-white flex items-center justify-center shrink-0">
                     <Video className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-display font-semibold text-[#0B0B14]">
-                      {lang === 'en' ? 'Content Creation & Marketing' : 'صناعة والتسويق بالمحتوى'}
+                    <h4 className="font-display font-bold text-[#140836]">
+                      {studioSection.item1Title[lang]}
                     </h4>
-                    <p className="text-sm text-[#0B0B14]/68 mt-1">
-                      {lang === 'en'
-                        ? 'Creative concepts, social media content, short-form videos, and storytelling tailored to your audience.'
-                        : 'أفكار إبداعية، محتوى منصات التواصل، فيديوهات قصيرة، وسرد قصصي مصمم خصيصاً لجمهورك.'}
+                    <p className="text-sm text-[#140836]/70 mt-1">
+                      {studioSection.item1Desc[lang]}
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-white border border-[#0B0B14]/8 p-5 flex items-start gap-4">
+                <div className="rounded-2xl bg-white border border-[#430DFF]/10 p-5 flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl avenore-card-gradient text-white flex items-center justify-center shrink-0">
                     <Camera className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-display font-semibold text-[#0B0B14]">
-                      {lang === 'en' ? 'Photography & Visual Production' : 'التصوير والإنتاج المرئي'}
+                    <h4 className="font-display font-bold text-[#140836]">
+                      {studioSection.item2Title[lang]}
                     </h4>
-                    <p className="text-sm text-[#0B0B14]/68 mt-1">
-                      {lang === 'en'
-                        ? 'Professional photography and video production that showcase your products, services, and brand at their best.'
-                        : 'تصوير فوتوغرافي وإنتاج مرئي احترافي يبرز منتجاتك وخدماتك بأفضل صورة ممكنة.'}
+                    <p className="text-sm text-[#140836]/70 mt-1">
+                      {studioSection.item2Desc[lang]}
                     </p>
                   </div>
                 </div>
@@ -305,64 +294,65 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-[36px] avenore-card-gradient p-8 sm:p-10 text-white relative overflow-hidden shadow-[0_28px_70px_-20px_rgba(67,13,255,0.45)] min-h-[380px] flex flex-col justify-between">
-                <div className="pointer-events-none absolute -top-12 -end-12 w-64 h-64 opacity-25">
-                  <FluidPattern className="w-full h-full" color="#00F6FF" />
+              {studioSection.studioImage ? (
+                <div className="rounded-[36px] overflow-hidden shadow-[0_28px_70px_-20px_rgba(67,13,255,0.45)] min-h-[380px] bg-[#140542]">
+                  <img
+                    src={studioSection.studioImage}
+                    alt={studioSection.cardTitle[lang]}
+                    className="w-full h-full object-cover min-h-[380px]"
+                  />
                 </div>
-
-                <div className="relative z-10 grid grid-cols-2 gap-4">
-                  <div className="rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-5 aspect-[4/3] flex flex-col justify-between">
-                    <Camera className="w-6 h-6 text-[#00F6FF]" />
-                    <span className="font-mono-label text-xs uppercase tracking-wider">
-                      {lang === 'en' ? 'Studio Shoots' : 'تصوير استوديو'}
-                    </span>
+              ) : (
+                <div className="rounded-[36px] avenore-card-gradient p-8 sm:p-10 text-white relative overflow-hidden shadow-[0_28px_70px_-20px_rgba(67,13,255,0.45)] min-h-[380px] flex flex-col justify-between">
+                  <div className="pointer-events-none absolute -top-12 -end-12 w-64 h-64 opacity-25">
+                    <FluidPattern className="w-full h-full" color="#00F6FF" />
                   </div>
-                  <div className="rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-5 aspect-[4/3] flex flex-col justify-between translate-y-4">
-                    <Video className="w-6 h-6 text-[#00F6FF]" />
-                    <span className="font-mono-label text-xs uppercase tracking-wider">
-                      {lang === 'en' ? 'Reels & Motion' : 'ريلز وإنتاج'}
+
+                  <div className="relative z-10 grid grid-cols-2 gap-4">
+                    <div className="rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-5 aspect-[4/3] flex flex-col justify-between">
+                      <Camera className="w-6 h-6 text-[#00F6FF]" />
+                      <span className="font-mono-label text-xs uppercase tracking-wider">
+                        {studioSection.card1Label[lang]}
+                      </span>
+                    </div>
+                    <div className="rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-5 aspect-[4/3] flex flex-col justify-between translate-y-4">
+                      <Video className="w-6 h-6 text-[#00F6FF]" />
+                      <span className="font-mono-label text-xs uppercase tracking-wider">
+                        {studioSection.card2Label[lang]}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 mt-10 pt-6 border-t border-white/20">
+                    <span className="font-mono-label text-xs uppercase tracking-[0.18em] text-[#00F6FF]">
+                      {studioSection.cardEyebrow[lang]}
                     </span>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase mt-1">
+                      {studioSection.cardTitle[lang]}
+                    </h3>
                   </div>
                 </div>
-
-                <div className="relative z-10 mt-10 pt-6 border-t border-white/20">
-                  <span className="font-mono-label text-xs uppercase tracking-[0.18em] text-[#00F6FF]">
-                    {lang === 'en' ? 'Content With Purpose' : 'محتوى يصنع فارقاً'}
-                  </span>
-                  <h3 className="font-display text-2xl sm:text-3xl font-medium uppercase mt-1">
-                    {lang === 'en' ? 'CREATIVITY THAT CONNECTS.' : 'إبداعٌ يلامس جمهورك.'}
-                  </h3>
-                </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* HOW WE WORK: 4-STEP ROADMAP */}
+      {/* HOW WE WORK */}
       <section id="process" className="py-20 sm:py-28 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="max-w-3xl mb-14">
             <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#430DFF]/10 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#430DFF]">
-              {lang === 'en' ? 'How We Work' : 'كيف نعمل'}
+              {processSection.eyebrow[lang]}
             </span>
             <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.85rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-[#140836]">
-              {lang === 'en' ? (
-                <>
-                  WE BUILD GROWTH WITH{' '}
-                  <span className="text-[#430DFF]">PURPOSE.</span>
-                </>
-              ) : (
-                <>
-                  نبني النمو بخطوات{' '}
-                  <span className="text-[#430DFF]">مدروسة.</span>
-                </>
-              )}
+              {processSection.titleMain[lang]}{' '}
+              <span className="text-[#430DFF]">{processSection.titleHighlight[lang]}</span>
             </h2>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {ROADMAP.map((step) => (
+            {processSection.roadmap.map((step) => (
               <div
                 key={step.num}
                 className={`rounded-[28px] p-7 flex flex-col justify-between min-h-[260px] transition-all ${
@@ -384,12 +374,12 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
                 </div>
 
                 <div className="mt-8">
-                  <h3 className="font-display text-lg font-semibold leading-snug">
+                  <h3 className="font-display text-lg font-bold leading-snug">
                     {step.title[lang]}
                   </h3>
                   <p
                     className={`text-sm mt-2.5 leading-relaxed ${
-                      step.highlight ? 'text-white/85' : 'text-[#0B0B14]/68'
+                      step.highlight ? 'text-white/85' : 'text-[#140836]/70'
                     }`}
                   >
                     {step.desc[lang]}
@@ -408,31 +398,20 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
             <div className="lg:col-span-6 space-y-6">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00F6FF]/12 border border-[#00F6FF]/25 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#00F6FF]">
                 <MapPin className="w-3.5 h-3.5" />
-                <span>{lang === 'en' ? 'Where We Operate' : 'نطاق عملنا'}</span>
+                <span>{regionsSection.eyebrow[lang]}</span>
               </span>
 
               <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-bold uppercase leading-[0.98] tracking-[-0.03em]">
-                {lang === 'en' ? (
-                  <>
-                    BUILT FOR THE REGION.{' '}
-                    <span className="text-[#00F6FF]">OPERATING EVERYWHERE.</span>
-                  </>
-                ) : (
-                  <>
-                    حضورٌ قوي في{' '}
-                    <span className="text-[#00F6FF]">أبرز أسواق المنطقة.</span>
-                  </>
-                )}
+                {regionsSection.titleMain[lang]}{' '}
+                <span className="text-[#00F6FF]">{regionsSection.titleHighlight[lang]}</span>
               </h2>
 
-              <p className="text-base text-white/70 max-w-lg">
-                {lang === 'en'
-                  ? '4 core MENA markets. One integrated culture of strategy, creativity, and technology.'
-                  : '4 أسواق رئيسية في الشرق الأوسط وشمال أفريقيا، بثقافة عمل واحدة تجمع الإبداع بالتقنية.'}
+              <p className="text-base text-white/75 max-w-lg">
+                {regionsSection.description[lang]}
               </p>
 
               <div className="flex flex-wrap gap-2.5 pt-2">
-                {REGIONS.map((reg) => {
+                {regionsSection.regions.map((reg) => {
                   const isActive = activeRegion === reg.code;
                   return (
                     <button
@@ -452,7 +431,6 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
               </div>
             </div>
 
-            {/* Interactive Regional Node Radar */}
             <div className="lg:col-span-6">
               <div className="relative rounded-[32px] bg-[#1D0959] border border-white/12 h-[320px] sm:h-[360px] overflow-hidden p-6">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(67,13,255,0.22),transparent_70%)]" />
@@ -463,7 +441,7 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
                   <line x1="34" y1="36" x2="74" y2="52" stroke="#1AB9FF" strokeWidth="0.3" strokeDasharray="1.5 1.5" />
                 </svg>
 
-                {REGIONS.map((reg) => {
+                {regionsSection.regions.map((reg) => {
                   const isActive = activeRegion === reg.code;
                   return (
                     <button
@@ -483,7 +461,7 @@ export const ServicesProcessSections: React.FC<Props> = ({ lang, onOpenBrief }) 
                       <span
                         className={`mt-2 inline-block px-2.5 py-1 rounded-full text-[11px] font-mono-label whitespace-nowrap transition-colors ${
                           isActive
-                            ? 'bg-white text-[#0B0B14] font-semibold'
+                            ? 'bg-white text-[#140836] font-semibold'
                             : 'bg-white/10 text-white/80'
                         }`}
                       >

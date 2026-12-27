@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 interface MarkProps {
   className?: string;
@@ -9,13 +10,14 @@ export const AvenoreMark: React.FC<MarkProps> = ({
   className = 'w-11 h-11',
   variant = 'gradient',
 }) => {
+  const { content } = useSiteContent();
   if (variant === 'white') {
     return (
       <div
         className={`${className} rounded-[24%] bg-white p-[10%] flex items-center justify-center shadow-sm overflow-hidden`}
       >
         <img
-          src="/brand/avenore-icon.png"
+          src={content.branding.iconMark}
           alt="Avenore Mark"
           className="w-full h-full object-contain rounded-[18%]"
         />
@@ -25,7 +27,7 @@ export const AvenoreMark: React.FC<MarkProps> = ({
 
   return (
     <img
-      src="/brand/avenore-icon.png"
+      src={content.branding.iconMark}
       alt="Avenore Mark"
       className={`${className} object-contain select-none`}
     />
@@ -37,13 +39,16 @@ interface LogoProps {
   className?: string;
 }
 
-export const AvenoreLogo: React.FC<LogoProps> = ({ dark = false, className = 'h-10 sm:h-11' }) => (
-  <img
-    src={dark ? '/brand/avenore-logo-white.png' : '/brand/avenore-logo-primary.png'}
-    alt="Avenore Agency — Smooth Like Water"
-    className={`${className} w-auto object-contain select-none`}
-  />
-);
+export const AvenoreLogo: React.FC<LogoProps> = ({ dark = false, className = 'h-10 sm:h-11' }) => {
+  const { content } = useSiteContent();
+  return (
+    <img
+      src={dark ? content.branding.whiteLogo : content.branding.primaryLogo}
+      alt="Avenore Agency — Smooth Like Water"
+      className={`${className} w-auto object-contain select-none`}
+    />
+  );
+};
 
 export const FluidPattern: React.FC<{ className?: string; color?: string }> = ({
   className = '',

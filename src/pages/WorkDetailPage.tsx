@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Calendar, Layers, Target } from 'lucide-react';
-import { lp, SERVICES, WORK_CASES, type Lang } from '../data/avenoreData';
+import { lp, type Lang } from '../data/avenoreData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 
 interface WorkDetailPageProps {
@@ -11,8 +12,9 @@ interface WorkDetailPageProps {
 
 export const WorkDetailPage: React.FC<WorkDetailPageProps> = ({ lang, onOpenBrief }) => {
   const { id } = useParams();
-  const cs = WORK_CASES.find((c) => c.id === id) || WORK_CASES[0];
-  const relatedService = SERVICES.find((s) => s.slug === cs.relatedServiceSlug);
+  const { content } = useSiteContent();
+  const cs = content.workCases.find((c) => c.id === id) || content.workCases[0];
+  const relatedService = content.services.find((s) => s.slug === cs.relatedServiceSlug);
 
   usePageSeo({
     lang,
@@ -67,6 +69,11 @@ export const WorkDetailPage: React.FC<WorkDetailPageProps> = ({ lang, onOpenBrie
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-8 space-y-6">
+            {cs.coverImage && (
+              <div className="rounded-[28px] overflow-hidden border border-[#430DFF]/12 shadow-lg">
+                <img src={cs.coverImage} alt={cs.title[lang]} className="w-full max-h-[440px] object-cover" />
+              </div>
+            )}
             <div className="rounded-[28px] bg-[#F7F4FF] border border-[#430DFF]/12 p-7 sm:p-8">
               <h2 className="font-display text-xl font-bold text-[#430DFF] mb-2">
                 {lang === 'en' ? '01. The Challenge' : '01. التحدي'}

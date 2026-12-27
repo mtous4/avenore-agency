@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Camera, Sparkles, Video } from 'lucide-react';
-import { lp, WORK_CASES, type Lang } from '../data/avenoreData';
+import { lp, type Lang } from '../data/avenoreData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 
 interface WorkPageProps {
@@ -10,6 +11,7 @@ interface WorkPageProps {
 }
 
 export const WorkPage: React.FC<WorkPageProps> = ({ lang, onOpenBrief }) => {
+  const { content } = useSiteContent();
   const [sector, setSector] = useState<'all' | 'fnb' | 'tech' | 'health' | 'retail'>('all');
 
   usePageSeo({
@@ -21,9 +23,9 @@ export const WorkPage: React.FC<WorkPageProps> = ({ lang, onOpenBrief }) => {
   });
 
   const filtered = useMemo(() => {
-    if (sector === 'all') return WORK_CASES;
-    return WORK_CASES.filter((c) => c.sector === sector);
-  }, [sector]);
+    if (sector === 'all') return content.workCases;
+    return content.workCases.filter((c) => c.sector === sector);
+  }, [sector, content.workCases]);
 
   const filters = [
     { key: 'all' as const, label: { en: 'All Case Studies', ar: 'جميع الأعمال' } },
@@ -84,38 +86,45 @@ export const WorkPage: React.FC<WorkPageProps> = ({ lang, onOpenBrief }) => {
             {filtered.map((cs) => (
               <div
                 key={cs.id}
-                className="rounded-[32px] bg-[#F7F4FF] border border-[#430DFF]/12 p-8 flex flex-col justify-between hover:bg-white hover:border-[#430DFF]/45 hover:shadow-2xl transition-all"
+                className="rounded-[32px] overflow-hidden bg-[#F7F4FF] border border-[#430DFF]/12 flex flex-col justify-between hover:bg-white hover:border-[#430DFF]/45 hover:shadow-2xl transition-all"
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-                    <span className="font-mono-label text-xs font-bold uppercase tracking-wider text-[#430DFF]">
-                      {cs.client}
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-white border border-[#430DFF]/15 text-xs font-medium text-[#140836]">
-                      {cs.category[lang]}
-                    </span>
-                  </div>
-
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#140836] leading-tight">
-                    {cs.title[lang]}
-                  </h2>
-                  <p className="text-sm sm:text-base text-[#140836]/72 mt-3 leading-relaxed">
-                    {cs.summary[lang]}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2 mt-5">
-                    {cs.tags[lang].map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-3 py-1 rounded-full bg-white text-xs font-medium text-[#430DFF] border border-[#430DFF]/12"
-                      >
-                        {tag}
+                  {cs.coverImage && (
+                    <div className="h-56 w-full overflow-hidden bg-[#140542]/10">
+                      <img src={cs.coverImage} alt={cs.title[lang]} className="w-full h-full object-cover" />
+                    </div>
+                  )}
+                  <div className="p-8 pb-0">
+                    <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                      <span className="font-mono-label text-xs font-bold uppercase tracking-wider text-[#430DFF]">
+                        {cs.client}
                       </span>
-                    ))}
+                      <span className="px-3 py-1 rounded-full bg-white border border-[#430DFF]/15 text-xs font-medium text-[#140836]">
+                        {cs.category[lang]}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#140836] leading-tight">
+                      {cs.title[lang]}
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#140836]/72 mt-3 leading-relaxed">
+                      {cs.summary[lang]}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 mt-5">
+                      {cs.tags[lang].map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-3 py-1 rounded-full bg-white text-xs font-medium text-[#430DFF] border border-[#430DFF]/12"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-[#430DFF]/12 flex flex-wrap items-center justify-between gap-4">
+                <div className="p-8 pt-6 mt-8 border-t border-[#430DFF]/12 flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <div className="font-display text-3xl sm:text-4xl font-bold text-[#430DFF]">
                       {cs.metric}
@@ -147,7 +156,6 @@ export const WorkPage: React.FC<WorkPageProps> = ({ lang, onOpenBrief }) => {
         </div>
       </section>
 
-      {/* Studio Highlights */}
       <section className="py-16 bg-[#F7F4FF]">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 grid md:grid-cols-3 gap-5">
           <div className="rounded-[28px] bg-white border border-[#430DFF]/10 p-7">

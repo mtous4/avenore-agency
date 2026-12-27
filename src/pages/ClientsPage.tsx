@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { CLIENTS, type Lang } from '../data/avenoreData';
+import type { Lang } from '../data/avenoreData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 
 interface ClientsPageProps {
@@ -9,6 +10,7 @@ interface ClientsPageProps {
 }
 
 export const ClientsPage: React.FC<ClientsPageProps> = ({ lang, onOpenBrief }) => {
+  const { content } = useSiteContent();
   const [sector, setSector] = useState<'all' | 'fnb' | 'tech' | 'health' | 'retail'>('all');
 
   usePageSeo({
@@ -20,12 +22,12 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({ lang, onOpenBrief }) =
   });
 
   const filtered = useMemo(() => {
-    if (sector === 'all') return CLIENTS;
-    return CLIENTS.filter((c) => c.sector === sector);
-  }, [sector]);
+    if (sector === 'all') return content.clients;
+    return content.clients.filter((c) => c.sector === sector);
+  }, [sector, content.clients]);
 
   const filters = [
-    { key: 'all' as const, label: { en: 'All 15 Partners', ar: 'جميع الشركاء (15)' } },
+    { key: 'all' as const, label: { en: `All ${content.clients.length} Partners`, ar: `جميع الشركاء (${content.clients.length})` } },
     { key: 'fnb' as const, label: { en: 'F&B & Hospitality', ar: 'المطاعم والضيافة' } },
     { key: 'health' as const, label: { en: 'Healthcare & Clinics', ar: 'العيادات والصحة' } },
     { key: 'tech' as const, label: { en: 'Tech & Infrastructure', ar: 'التقنية والأنظمة' } },
@@ -80,14 +82,23 @@ export const ClientsPage: React.FC<ClientsPageProps> = ({ lang, onOpenBrief }) =
           </div>
 
           <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {filtered.map((client) => (
+            {filtered.map((client, idx) => (
               <div
-                key={client.name}
-                className="rounded-[24px] bg-[#F7F4FF] border border-[#430DFF]/10 p-6 flex flex-col justify-between min-h-[150px] hover:bg-white hover:border-[#430DFF]/40 hover:shadow-lg transition-all"
+                key={`${client.name}-${idx}`}
+                className="rounded-[24px] bg-[#F7F4FF] border border-[#430DFF]/10 p-6 flex flex-col justify-between min-h-[155px] hover:bg-white hover:border-[#430DFF]/40 hover:shadow-lg transition-all"
               >
-                <span className="font-mono-label text-[10px] uppercase tracking-widest text-[#430DFF]">
-                  {client.category}
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-label text-[10px] uppercase tracking-widest text-[#430DFF]">
+                    {client.category}
+                  </span>
+                  {client.logoImage && (
+                    <img
+                      src={client.logoImage}
+                      alt={client.name}
+                      className="w-8 h-8 object-contain rounded-lg"
+                    />
+                  )}
+                </div>
                 <div className="mt-4">
                   <div className="font-display text-lg font-bold text-[#140836]">
                     {client.name}

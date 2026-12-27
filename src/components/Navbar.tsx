@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown, Globe, Menu, X } from 'lucide-react';
 import { AvenoreLogo } from './BrandAssets';
-import { lp, SERVICES, type Lang } from '../data/avenoreData';
+import { lp, type Lang } from '../data/avenoreData';
+import { useSiteContent } from '../context/SiteContentContext';
 
 interface NavbarProps {
   lang: Lang;
@@ -11,6 +12,7 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief }) => {
+  const { content } = useSiteContent();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
@@ -18,7 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
   const navLinks = [
     { to: lp('/work', lang), label: { en: 'Work', ar: 'أعمالنا' } },
     { to: lp('/clients', lang), label: { en: 'Clients', ar: 'عملاؤنا' } },
-    { to: lp('/blog', lang), label: { en: 'Blog', ar: 'المدونة' } },
+    { to: lp('/articles', lang), label: { en: 'Our Articles', ar: 'مقالاتنا' } },
     { to: lp('/about', lang), label: { en: 'About', ar: 'من نحن' } },
     { to: lp('/contact', lang), label: { en: 'Contact', ar: 'تواصل معنا' } },
   ];
@@ -66,9 +68,9 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
             {servicesOpen && (
               <div className="absolute top-full start-0 pt-2 w-[360px]">
                 <div className="rounded-3xl bg-white border border-[#430DFF]/12 shadow-[0_24px_60px_-15px_rgba(20,5,66,0.24)] p-3 grid gap-1 max-h-[75vh] overflow-y-auto">
-                  {SERVICES.map((svc) => (
+                  {content.services.map((svc) => (
                     <button
-                      key={svc.num}
+                      key={svc.slug}
                       type="button"
                       onClick={() => {
                         setServicesOpen(false);
@@ -92,7 +94,11 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
                     onClick={() => setServicesOpen(false)}
                     className="mt-1 px-3.5 py-2.5 rounded-2xl avenore-card-gradient text-white text-xs font-semibold flex items-center justify-between"
                   >
-                    <span>{lang === 'en' ? 'View All 10 Services' : 'عرض جميع الخدمات (10)'}</span>
+                    <span>
+                      {lang === 'en'
+                        ? `View All ${content.services.length} Services`
+                        : `عرض جميع الخدمات (${content.services.length})`}
+                    </span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#00F6FF]" />
                   </Link>
                 </div>
@@ -123,7 +129,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
             onClick={() => onOpenBrief()}
             className="hidden sm:inline-flex items-center gap-2 px-5 h-10 rounded-full avenore-card-gradient text-white text-sm font-medium shadow-[0_10px_25px_-8px_rgba(67,13,255,0.55)] hover:brightness-110 transition-all cursor-pointer"
           >
-            <span>{lang === 'en' ? 'Start a Project' : 'ابدأ مشروعك'}</span>
+            <span>{content.hero.primaryCta[lang]}</span>
             <ArrowUpRight className="w-4 h-4 text-[#00F6FF]" />
           </button>
 
@@ -152,7 +158,9 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
             onClick={() => setMobileOpen(false)}
             className="py-2 text-base font-medium border-b border-[#140836]/8"
           >
-            {lang === 'en' ? 'Services (10)' : 'خدماتنا (10)'}
+            {lang === 'en'
+              ? `Services (${content.services.length})`
+              : `خدماتنا (${content.services.length})`}
           </Link>
           {navLinks.map((item) => (
             <Link
@@ -172,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({ lang, onToggleLang, onOpenBrief 
             }}
             className="mt-2 inline-flex items-center justify-center gap-2 h-12 rounded-full avenore-card-gradient text-white font-medium"
           >
-            <span>{lang === 'en' ? 'Start a Project' : 'ابدأ مشروعك'}</span>
+            <span>{content.hero.primaryCta[lang]}</span>
             <ArrowUpRight className="w-4 h-4 text-[#00F6FF]" />
           </button>
         </div>

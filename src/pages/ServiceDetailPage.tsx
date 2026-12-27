@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { BLOG_POSTS, lp, SERVICES, WORK_CASES, type Lang } from '../data/avenoreData';
+import { lp, type Lang } from '../data/avenoreData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 
 interface ServiceDetailPageProps {
@@ -11,9 +12,12 @@ interface ServiceDetailPageProps {
 
 export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ lang, onOpenBrief }) => {
   const { slug } = useParams();
-  const service = SERVICES.find((s) => s.slug === slug) || SERVICES[0];
-  const relatedCases = WORK_CASES.filter((c) => c.relatedServiceSlug === service.slug);
-  const relatedPosts = BLOG_POSTS.filter((p) => p.relatedServiceSlug === service.slug);
+  const { content } = useSiteContent();
+  const service = content.services.find((s) => s.slug === slug) || content.services[0];
+  const relatedCases = content.workCases.filter((c) => c.relatedServiceSlug === service.slug);
+  const relatedPosts = content.articles.filter(
+    (p) => p.status === 'published' && p.relatedServiceSlug === service.slug
+  );
 
   usePageSeo({
     lang,
@@ -67,6 +71,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ lang, onOp
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7 space-y-6">
+            {service.image && (
+              <div className="rounded-[28px] overflow-hidden border border-[#430DFF]/12 shadow-md">
+                <img src={service.image} alt={service.title[lang]} className="w-full max-h-[380px] object-cover" />
+              </div>
+            )}
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#140836]">
               {lang === 'en' ? 'What Is Included' : 'ماذا تشمل هذه الخدمة؟'}
             </h2>
@@ -110,12 +119,12 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ lang, onOp
             {relatedPosts.length > 0 && (
               <div className="rounded-[28px] bg-[#F7F4FF] border border-[#430DFF]/12 p-7 space-y-4">
                 <span className="font-mono-label text-xs uppercase tracking-[0.14em] text-[#430DFF]">
-                  {lang === 'en' ? 'Related Insights' : 'مقالات ذات صلة'}
+                  {lang === 'en' ? 'Related Articles' : 'مقالات ذات صلة'}
                 </span>
                 {relatedPosts.map((post) => (
                   <Link
                     key={post.slug}
-                    to={lp(`/blog/${post.slug}`, lang)}
+                    to={lp(`/articles/${post.slug}`, lang)}
                     className="block rounded-2xl bg-white p-5 border border-[#430DFF]/10 hover:border-[#430DFF] transition-colors"
                   >
                     <div className="font-display text-base font-bold text-[#140836]">{post.title[lang]}</div>
