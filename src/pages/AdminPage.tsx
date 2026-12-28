@@ -37,7 +37,6 @@ import {
   ServicesEditor,
   WorkEditor,
 } from '../components/admin/AdminCollectionEditors';
-import { getLocalStorageBytes } from '../utils/imageUpload';
 
 type AdminTab =
   | 'overview'
@@ -60,34 +59,51 @@ export const AdminPage: React.FC<{ lang: Lang; onToggleLang: () => void }> = ({
     replaceContent,
     resetContent,
     saveError,
+    saving,
     lastSavedAt,
+    authLoading,
+    userEmail,
     isAdminAuthenticated,
+    notAdminEmail,
     loginAdmin,
     logoutAdmin,
-    changePasscode,
+    changePassword,
   } = useSiteContent();
 
   const [tab, setTab] = useState<AdminTab>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [passcodeInput, setPasscodeInput] = useState('');
-  const [loginError, setLoginError] = useState(false);
-  const [newPasscode, setNewPasscode] = useState('');
+  const [emailInput, setEmailInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [loggingIn, setLoggingIn] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
   const [settingsMsg, setSettingsMsg] = useState<string | null>(null);
   const importRef = useRef<HTMLInputElement>(null);
 
-  const storageMb = (getLocalStorageBytes() / (1024 * 1024)).toFixed(2);
-  const storagePct = Math.min(100, Math.round((getLocalStorageBytes() / (5 * 1024 * 1024)) * 100));
-
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ok = loginAdmin(passcodeInput);
-    if (!ok) {
-      setLoginError(true);
+    setLoggingIn(true);
+    setLoginError(null);
+    const res = await loginAdmin(emailInput, passwordInput);
+    setLoggingIn(false);
+    if (!res.ok) {
+      setLoginError(
+        res.error || (lang === 'ar' ? 'بيانات الدخول غير صحيحة.' : 'Invalid login credentials.')
+      );
     } else {
-      setLoginError(false);
-      setPasscodeInput('');
+      setPasswordInput('');
     }
   };
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#140542] flex items-center justify-center p-4 text-white">
+        <div className="text-sm font-mono-label tracking-wider uppercase text-[#00F6FF]">
+          {lang === 'ar' ? 'جاري التحقق من الجلسة...' : 'Verifying session...'}
+        </div>
+      </div>
+    );
+  }
 
   if (!isAdminAuthenticated) {
     return (
@@ -112,31 +128,66 @@ export const AdminPage: React.FC<{ lang: Lang; onToggleLang: () => void }> = ({
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#430DFF]/8 text-[#430DFF] text-xs font-semibold mb-3">
               <Lock className="w-3.5 h-3.5" />
-              <span>{lang === 'ar' ? 'لوحة تحكم الأدمن' : 'Admin Dashboard'}</span>
+              <span>{lang === 'ar' ? 'لوحة تحكم الأدمن (Supabase Auth)' : 'Admin Dashboard (Supabase Auth)'}</span>
             </div>
             <h1 className="font-display text-2xl font-bold text-[#140836]">
               {lang === 'ar' ? 'تسجيل الدخول لإدارة الموقع' : 'Sign In to Manage Site'}
             </h1>
             <p className="text-xs text-[#140836]/65 mt-1.5">
               {lang === 'ar'
-                ? 'أدخل كلمة المرور للتحكم بمحتوى الموقع، الصور، المقالات، الخدمات والأعمال.'
-                : 'Enter passcode to edit site copy, images, articles, services, and case studies.'}
+                ? 'سجّل الدخول بحساب الأدمن المعتمد في Supabase لتعديل المحتوى، الصور، والمقالات مباشرة للجميع.'
+                : 'Sign in with an authorized Supabase admin account to edit live site content, media, and articles.'}
             </p>
           </div>
+
+          {notAdminEmail && (
+            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 space-y-2">
+              <p className="font-semibold">
+                {lang === 'ar'
+                  ? `الحساب (${notAdminEmail}) مسجل دخول، لكنه غير مضاف بعد إلى جدول الأدمن (public.admin_users).`
+                  : `Signed in as ${notAdminEmail}, but this user is not listed in public.admin_users yet.`}
+              </p>
+              <button
+                type="button"
+                onClick={() => logoutAdmin()}
+                className="text-amber-900 underline font-bold cursor-pointer"
+              >
+                {lang === 'ar' ? 'تسجيل الخروج' : 'Sign out'}
+              </button>
+            </div>
+          )}
 
           <form onSubmit={handleLogin} className="space-y-4">
             <label className="block space-y-1.5">
               <span className="text-xs font-semibold text-[#140836]/75">
-                {lang === 'ar' ? 'كلمة المرور' : 'Admin Passcode'}
+                {lang === 'ar' ? 'البريد الإلكتروني' : 'Email Address'}
+              </span>
+              <input
+                type="email"
+                required
+                dir="ltr"
+                value={emailInput}
+                onChange={(e) => {
+                  setEmailInput(e.target.value);
+                  setLoginError(null);
+                }}
+                placeholder="admin@avenoreagency.com"
+                className="w-full h-12 px-4 rounded-xl border border-[#430DFF]/20 bg-[#FBFAFF] focus:bg-white focus:border-[#430DFF] focus:outline-none text-sm"
+              />
+            </label>
+
+            <label className="block space-y-1.5">
+              <span className="text-xs font-semibold text-[#140836]/75">
+                {lang === 'ar' ? 'كلمة المرور' : 'Password'}
               </span>
               <input
                 type="password"
                 required
                 dir="ltr"
-                value={passcodeInput}
+                value={passwordInput}
                 onChange={(e) => {
-                  setPasscodeInput(e.target.value);
-                  setLoginError(false);
+                  setPasswordInput(e.target.value);
+                  setLoginError(null);
                 }}
                 placeholder="••••••••"
                 className="w-full h-12 px-4 rounded-xl border border-[#430DFF]/20 bg-[#FBFAFF] focus:bg-white focus:border-[#430DFF] focus:outline-none text-sm"
@@ -144,24 +195,26 @@ export const AdminPage: React.FC<{ lang: Lang; onToggleLang: () => void }> = ({
             </label>
 
             {loginError && (
-              <p className="text-xs text-red-600 font-semibold">
-                {lang === 'ar' ? 'كلمة المرور غير صحيحة.' : 'Incorrect passcode.'}
-              </p>
+              <p className="text-xs text-red-600 font-semibold">{loginError}</p>
             )}
 
             <button
               type="submit"
-              className="w-full h-12 rounded-full avenore-card-gradient text-white text-sm font-semibold shadow-lg hover:brightness-110 transition-all cursor-pointer"
+              disabled={loggingIn}
+              className="w-full h-12 rounded-full avenore-card-gradient text-white text-sm font-semibold shadow-lg hover:brightness-110 transition-all cursor-pointer disabled:opacity-60"
             >
-              {lang === 'ar' ? 'دخول للوحة التحكم' : 'Enter Dashboard'}
+              {loggingIn
+                ? lang === 'ar'
+                  ? 'جاري الدخول...'
+                  : 'Signing in...'
+                : lang === 'ar'
+                  ? 'دخول للوحة التحكم'
+                  : 'Sign In'}
             </button>
           </form>
 
           <div className="pt-3 border-t border-[#430DFF]/10 flex items-center justify-between text-xs text-[#140836]/55">
-            <span>
-              {lang === 'ar' ? 'الافتراضي: ' : 'Default: '}
-              <code className="font-mono-label text-[#430DFF] font-bold">avenore2026</code>
-            </span>
+            <span>{lang === 'ar' ? 'محمي بـ Supabase RLS' : 'Protected by Supabase RLS'}</span>
             <Link to={lp('/', lang)} className="text-[#430DFF] font-semibold hover:underline">
               {lang === 'ar' ? 'العودة للموقع' : 'Back to Site'}
             </Link>
@@ -198,15 +251,15 @@ export const AdminPage: React.FC<{ lang: Lang; onToggleLang: () => void }> = ({
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const parsed = JSON.parse(String(reader.result)) as SiteContent;
-        const result = replaceContent(parsed);
+        const result = await replaceContent(parsed);
         setSettingsMsg(
           result.ok
             ? lang === 'ar'
-              ? 'تم استيراد بيانات الموقع بنجاح!'
-              : 'Site content imported successfully!'
+              ? 'تم استيراد بيانات الموقع وحفظها في Supabase بنجاح!'
+              : 'Site content imported to Supabase!'
             : result.error || 'Import failed'
         );
       } catch {
@@ -323,15 +376,19 @@ export const AdminPage: React.FC<{ lang: Lang; onToggleLang: () => void }> = ({
               <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-semibold">
                 {saveError}
               </span>
+            ) : saving ? (
+              <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-[#430DFF]/10 text-[#430DFF] text-xs font-semibold">
+                {lang === 'ar' ? 'جاري الحفظ...' : 'Saving...'}
+              </span>
             ) : (
               <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
                 {lastSavedAt
                   ? lang === 'ar'
-                    ? `محفوظ ${lastSavedAt}`
-                    : `Saved ${lastSavedAt}`
+                    ? `محفوظ سحابياً ${lastSavedAt}`
+                    : `Synced ${lastSavedAt}`
                   : lang === 'ar'
-                    ? 'حفظ تلقائي مفعّل'
-                    : 'Auto-Save Active'}
+                    ? 'متصل بـ Supabase'
+                    : 'Connected to Supabase'}
               </span>
             )}
             <button
@@ -359,8 +416,8 @@ export const AdminPage: React.FC<{ lang: Lang; onToggleLang: () => void }> = ({
                   </h2>
                   <p className="text-sm text-white/80 mt-1 max-w-xl">
                     {lang === 'ar'
-                      ? 'كل تعديل تقوم به يُحفظ تلقائياً في متصفحك وينعكس فوراً على صفحات الموقع، مع إمكانية تصدير نسخة JSON.'
-                      : 'Every edit auto-saves locally and updates the live site immediately. Export JSON anytime for backup or backend deployment.'}
+                      ? 'متصل الآن بقاعدة بيانات Supabase وStorage — أي تعديل أو صورة أو مقال يظهر فوراً لجميع الزوار على كل الأجهزة.'
+                      : 'Connected to live Supabase Database & Storage — every edit, image, and article publishes instantly for all visitors.'}
                   </p>
                 </div>
                 <button
@@ -408,20 +465,21 @@ export const AdminPage: React.FC<{ lang: Lang; onToggleLang: () => void }> = ({
               </div>
 
               <SectionCard
-                title={lang === 'ar' ? 'مساحة تخزين المتصفح (للصور والبيانات)' : 'Local Storage Usage'}
-                subtitle={lang === 'ar' ? 'يوصى برفع صور مضغوطة أو استخدام روابط مباشرة للصور الكبيرة.' : 'Recommended to keep images compressed or use external URLs for large assets.'}
+                title={lang === 'ar' ? 'حالة الاتصال السحابي (Supabase)' : 'Supabase Cloud Status'}
+                subtitle={
+                  lang === 'ar'
+                    ? 'الحساب الحالي معتمد في جدول public.admin_users'
+                    : 'Active authenticated admin verified via public.admin_users'
+                }
               >
-                <div className="space-y-2">
-                  <div className="flex justify-between text-xs font-semibold text-[#140836]/75">
-                    <span>{storageMb} MB / ~5.00 MB</span>
-                    <span>{storagePct}%</span>
+                <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                    <span className="font-semibold text-[#140836]">{userEmail}</span>
                   </div>
-                  <div className="h-3 rounded-full bg-[#F7F4FF] overflow-hidden border border-[#430DFF]/10">
-                    <div
-                      className="h-full avenore-card-gradient transition-all"
-                      style={{ width: `${storagePct}%` }}
-                    />
-                  </div>
+                  <span className="font-mono-label text-xs px-3 py-1 rounded-full bg-[#F7F4FF] text-[#430DFF]">
+                    Bucket: site-media
+                  </span>
                 </div>
               </SectionCard>
             </div>
@@ -913,25 +971,40 @@ export const AdminPage: React.FC<{ lang: Lang; onToggleLang: () => void }> = ({
                 <div className="flex flex-wrap items-end gap-3">
                   <div className="flex-1 min-w-[220px]">
                     <TextField
-                      label={lang === 'ar' ? 'تغيير كلمة مرور الأدمن' : 'Change Admin Passcode'}
+                      label={lang === 'ar' ? 'تغيير كلمة مرور حسابك (Supabase Auth)' : 'Change Your Account Password'}
                       type="password"
                       dir="ltr"
-                      value={newPasscode}
-                      onChange={setNewPasscode}
-                      placeholder="New passcode..."
+                      value={newPassword}
+                      onChange={setNewPassword}
+                      placeholder="New password (min 6 chars)..."
                     />
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
-                      if (!newPasscode.trim()) return;
-                      changePasscode(newPasscode);
-                      setNewPasscode('');
-                      setSettingsMsg(lang === 'ar' ? 'تم تحديث كلمة المرور بنجاح.' : 'Passcode updated.');
+                    onClick={async () => {
+                      if (newPassword.trim().length < 6) {
+                        setSettingsMsg(
+                          lang === 'ar'
+                            ? 'كلمة المرور يجب أن تكون 6 أحرف على الأقل.'
+                            : 'Password must be at least 6 characters.'
+                        );
+                        return;
+                      }
+                      const res = await changePassword(newPassword);
+                      if (res.ok) {
+                        setNewPassword('');
+                        setSettingsMsg(
+                          lang === 'ar'
+                            ? 'تم تحديث كلمة مرور حسابك في Supabase بنجاح.'
+                            : 'Password updated in Supabase.'
+                        );
+                      } else {
+                        setSettingsMsg(res.error || 'Failed to update password.');
+                      }
                     }}
                     className="px-5 h-10 rounded-full avenore-card-gradient text-white text-xs font-semibold cursor-pointer"
                   >
-                    {lang === 'ar' ? 'حفظ كلمة المرور' : 'Update Passcode'}
+                    {lang === 'ar' ? 'حفظ كلمة المرور' : 'Update Password'}
                   </button>
                 </div>
 
@@ -963,17 +1036,21 @@ export const AdminPage: React.FC<{ lang: Lang; onToggleLang: () => void }> = ({
 
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       if (
                         window.confirm(
                           lang === 'ar'
-                            ? 'هل أنت متأكد من إعادة جميع المحتويات والإعدادات للوضع الافتراضي؟'
-                            : 'Reset all site content and images back to defaults?'
+                            ? 'هل أنت متأكد من إعادة جميع المحتويات والإعدادات للوضع الافتراضي في قاعدة البيانات؟'
+                            : 'Reset all site content in Supabase back to defaults?'
                         )
                       ) {
-                        resetContent();
+                        const res = await resetContent();
                         setSettingsMsg(
-                          lang === 'ar' ? 'تمت إعادة الضبط الافتراضي.' : 'Reset to factory defaults.'
+                          res.ok
+                            ? lang === 'ar'
+                              ? 'تمت إعادة الضبط الافتراضي في Supabase.'
+                              : 'Reset to factory defaults.'
+                            : res.error || 'Reset failed.'
                         );
                       }
                     }}

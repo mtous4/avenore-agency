@@ -1,20 +1,19 @@
-export function readImageAsDataUrl(file: File, maxWidth = 1400, quality = 0.82): Promise<string> {
+import { MEDIA_BUCKET, supabase } from '../lib/supabase';
+
+export function compressImageToBlob(
+  file: File,
+  maxWidth = 1600,
+  quality = 0.84
+): Promise<{ blob: Blob; ext: string; contentType: string }> {
   return new Promise((resolve, reject) => {
     if (!file.type.startsWith('image/')) {
       reject(new Error('Please select a valid image file.'));
       return;
     }
 
-    // Keep SVG files as direct data URLs if reasonably sized
-    if (file.type === 'image/svg+xml') {
-      if (file.size > 500 * 1024) {
-        reject(new Error('SVG file is too large (max 500 KB).'));
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result));
-      reader.onerror = () => reject(new Error('Failed to read SVG file.'));
-      reader.readAsDataURL(file);
+    if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
+      const ext = file.type === 'image/svg+xml' ? 'svg' : 'gif';
+      resolve({ blob: file, ext, contentType: file.type });
       return;
     }
 
@@ -36,11 +35,20 @@ export function readImageAsDataUrl(file: File, maxWidth = 1400, quality = 0.82):
           return;
         }
         ctx.drawImage(img, 0, 0, width, height);
-        // Preserve transparency for PNG/WebP
-        const outputMime =
-          file.type === 'image/png' || file.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
-        const dataUrl = canvas.toDataURL(outputMime, quality);
-        resolve(dataUrl);
+        const keepAlpha = file.type === 'image/png' || file.type === 'image/webp';
+        const outputMime = keepAlpha ? 'image/webp' : 'image/jpeg';
+        const ext = keepAlpha ? 'webp' : 'jpg';
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              reject(new Error('Failed to compress image.'));
+              return;
+            }
+            resolve({ blob, ext, contentType: outputMime });
+          },
+          outputMime,
+          quality
+        );
       };
       img.onerror = () => reject(new Error('Could not decode the selected image.'));
       img.src = String(reader.result);
@@ -50,17 +58,34 @@ export function readImageAsDataUrl(file: File, maxWidth = 1400, quality = 0.82):
   });
 }
 
-export function getLocalStorageBytes(): number {
-  try {
-    let total = 0;
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k) {
-        total += k.length + (localStorage.getItem(k)?.length || 0);
-      }
-    }
-    return total * 2; // UTF-16 bytes approx
-  } catch {
-    return 0;
+export async function uploadImageToSupabase(
+  file: File,
+  folder = 'uploads',
+  maxWidth = 1600
+): Promise<string> {
+  const { blob, ext, contentType } = await compressImageToBlob(file, maxWidth, 0.84);
+  if (blob.size > 5 * 1024 * 1024) {
+    throw new Error('Image exceeds the 5 MB limit.');
   }
+
+  const safeFolder = folder.replace(/[^a-z0-9/_-]/gi, '');
+  const filePath = `${safeFolder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from(MEDIA_BUCKET)
+    .upload(filePath, blob, {
+      contentType,
+      cacheControl: '31536000',
+      upsert: false,
+    });
+
+  if (uploadError) {
+    throw new Error(uploadError.message);
+  }
+
+  const { data } = supabase.storage.from(MEDIA_BUCKET).getPublicUrl(filePath);
+  if (!data?.publicUrl) {
+    throw new Error('Failed to retrieve public URL for uploaded image.');
+  }
+  return data.publicUrl;
 }

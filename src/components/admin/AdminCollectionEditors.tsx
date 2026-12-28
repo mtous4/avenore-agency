@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowDown, ArrowUp, Plus, Save, Trash2 } from 'lucide-react';
 import type { Lang } from '../../data/avenoreData';
 import type {
   ArticleItem,
@@ -8,6 +8,7 @@ import type {
   ManagedService,
   SiteContent,
 } from '../../data/defaultContent';
+import { useSiteContent } from '../../context/SiteContentContext';
 import {
   BilingualField,
   ImageUploadField,
@@ -34,16 +35,31 @@ function makeSlug(text: string): string {
 }
 
 export const ArticlesEditor: React.FC<EditorProps> = ({ lang, content, updateContent }) => {
+  const { saveArticle, removeArticle: deleteArticleRemote } = useSiteContent();
   const [selectedId, setSelectedId] = useState<string | null>(content.articles[0]?.id || null);
+  const [draft, setDraft] = useState<ArticleItem | null>(content.articles[0] || null);
+  const [articleMsg, setArticleMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  const selected = content.articles.find((a) => a.id === selectedId) || null;
+  useEffect(() => {
+    if (!selectedId && content.articles.length > 0) {
+      setSelectedId(content.articles[0].id);
+      setDraft(content.articles[0]);
+    }
+  }, [content.articles, selectedId]);
 
-  const createArticle = () => {
+  const selectArticle = (art: ArticleItem) => {
+    setSelectedId(art.id);
+    setDraft(art);
+    setArticleMsg(null);
+  };
+
+  const createArticle = async () => {
     const id = `art-${Date.now()}`;
     const newItem: ArticleItem = {
       id,
       slug: `article-${Date.now().toString().slice(-5)}`,
-      status: 'published',
+      status: 'draft',
       category: { en: 'Marketing', ar: 'تسويق' },
       date: new Date().toISOString().slice(0, 10),
       readTime: { en: '3 min read', ar: '3 دقائق قراءة' },
@@ -54,25 +70,61 @@ export const ArticlesEditor: React.FC<EditorProps> = ({ lang, content, updateCon
       relatedServiceSlug: '',
       relatedCaseId: '',
     };
-    updateContent((prev) => ({ ...prev, articles: [newItem, ...prev.articles] }));
-    setSelectedId(id);
+    setBusy(true);
+    setArticleMsg(null);
+    const res = await saveArticle(newItem);
+    setBusy(false);
+    if (res.ok) {
+      setSelectedId(id);
+      setDraft(newItem);
+      setArticleMsg(lang === 'ar' ? 'تم إنشاء المسودة في Supabase.' : 'Draft created in Supabase.');
+    } else {
+      setArticleMsg(res.error || 'Failed to create article.');
+    }
   };
 
-  const patchSelected = (patch: Partial<ArticleItem>) => {
-    if (!selectedId) return;
-    updateContent((prev) => ({
-      ...prev,
-      articles: prev.articles.map((a) => (a.id === selectedId ? { ...a, ...patch } : a)),
-    }));
+  const patchDraft = (patch: Partial<ArticleItem>) => {
+    setDraft((prev) => (prev ? { ...prev, ...patch } : prev));
+    setArticleMsg(null);
   };
 
-  const removeArticle = (id: string) => {
-    updateContent((prev) => {
-      const remaining = prev.articles.filter((a) => a.id !== id);
-      if (selectedId === id) setSelectedId(remaining[0]?.id || null);
-      return { ...prev, articles: remaining };
-    });
+  const handleSaveDraft = async () => {
+    if (!draft) return;
+    setBusy(true);
+    setArticleMsg(null);
+    const res = await saveArticle(draft);
+    setBusy(false);
+    setArticleMsg(
+      res.ok
+        ? lang === 'ar'
+          ? 'تم حفظ المقال في قاعدة البيانات بنجاح!'
+          : 'Article saved to Supabase!'
+        : res.error || 'Save failed'
+    );
   };
+
+  const removeArticle = async (id: string) => {
+    if (
+      !window.confirm(
+        lang === 'ar' ? 'هل أنت متأكد من حذف هذا المقال نهائياً؟' : 'Permanently delete this article?'
+      )
+    ) {
+      return;
+    }
+    setBusy(true);
+    const res = await deleteArticleRemote(id);
+    setBusy(false);
+    if (res.ok) {
+      const remaining = content.articles.filter((a) => a.id !== id);
+      setSelectedId(remaining[0]?.id || null);
+      setDraft(remaining[0] || null);
+      setArticleMsg(lang === 'ar' ? 'تم حذف المقال.' : 'Article deleted.');
+    } else {
+      setArticleMsg(res.error || 'Delete failed.');
+    }
+  };
+
+  const selected = draft;
 
   return (
     <div className="space-y-6">
@@ -126,14 +178,20 @@ export const ArticlesEditor: React.FC<EditorProps> = ({ lang, content, updateCon
         action={
           <button
             type="button"
+            disabled={busy}
             onClick={createArticle}
-            className="inline-flex items-center gap-1.5 px-4 h-10 rounded-full avenore-card-gradient text-white text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 h-10 rounded-full avenore-card-gradient text-white text-xs font-semibold cursor-pointer disabled:opacity-60"
           >
             <Plus className="w-4 h-4" />
             <span>{lang === 'ar' ? 'مقال جديد' : 'New Article'}</span>
           </button>
         }
       >
+        {articleMsg && (
+          <div className="rounded-xl bg-[#F7F4FF] border border-[#430DFF]/20 px-4 py-2.5 text-xs font-semibold text-[#430DFF]">
+            {articleMsg}
+          </div>
+        )}
         {content.articles.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-[#430DFF]/25 bg-[#F7F4FF]/60 p-10 text-center space-y-2">
             <p className="font-bold text-[#140836]">
@@ -152,7 +210,7 @@ export const ArticlesEditor: React.FC<EditorProps> = ({ lang, content, updateCon
                 <button
                   key={art.id}
                   type="button"
-                  onClick={() => setSelectedId(art.id)}
+                  onClick={() => selectArticle(art)}
                   className={`w-full text-start p-3.5 rounded-2xl border transition-all cursor-pointer ${
                     art.id === selectedId
                       ? 'bg-[#430DFF] text-white border-[#430DFF]'
@@ -192,28 +250,40 @@ export const ArticlesEditor: React.FC<EditorProps> = ({ lang, content, updateCon
                   <select
                     value={selected.status}
                     onChange={(e) =>
-                      patchSelected({ status: e.target.value as 'published' | 'draft' })
+                      patchDraft({ status: e.target.value as 'published' | 'draft' })
                     }
                     className="h-9 px-3 rounded-full border border-[#430DFF]/20 bg-white text-xs font-semibold text-[#140836]"
                   >
                     <option value="published">{lang === 'ar' ? 'منشور (ظاهر بالموقع)' : 'Published'}</option>
                     <option value="draft">{lang === 'ar' ? 'مسودة (مخفي)' : 'Draft (Hidden)'}</option>
                   </select>
-                  <button
-                    type="button"
-                    onClick={() => removeArticle(selected.id)}
-                    className="inline-flex items-center gap-1.5 px-3 h-9 rounded-full border border-red-200 text-red-600 text-xs font-semibold hover:bg-red-50 cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>{lang === 'ar' ? 'حذف المقال' : 'Delete'}</span>
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={handleSaveDraft}
+                      className="inline-flex items-center gap-1.5 px-4 h-9 rounded-full avenore-card-gradient text-white text-xs font-semibold hover:brightness-110 cursor-pointer disabled:opacity-60"
+                    >
+                      <Save className="w-3.5 h-3.5 text-[#00F6FF]" />
+                      <span>{busy ? (lang === 'ar' ? 'جاري الحفظ...' : 'Saving...') : (lang === 'ar' ? 'حفظ المقال' : 'Save Article')}</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => removeArticle(selected.id)}
+                      className="inline-flex items-center gap-1.5 px-3 h-9 rounded-full border border-red-200 text-red-600 text-xs font-semibold hover:bg-red-50 cursor-pointer disabled:opacity-60"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>{lang === 'ar' ? 'حذف' : 'Delete'}</span>
+                    </button>
+                  </div>
                 </div>
 
                 <BilingualField
                   label={lang === 'ar' ? 'عنوان المقال' : 'Article Title'}
                   value={selected.title}
                   onChange={(title) =>
-                    patchSelected({
+                    patchDraft({
                       title,
                       slug: selected.slug.startsWith('article-') ? makeSlug(title.en) : selected.slug,
                     })
@@ -225,14 +295,14 @@ export const ArticlesEditor: React.FC<EditorProps> = ({ lang, content, updateCon
                     label={lang === 'ar' ? 'الرابط (Slug)' : 'URL Slug'}
                     dir="ltr"
                     value={selected.slug}
-                    onChange={(slug) => patchSelected({ slug: makeSlug(slug) })}
+                    onChange={(slug) => patchDraft({ slug: makeSlug(slug) })}
                   />
                   <TextField
                     label={lang === 'ar' ? 'التاريخ' : 'Publish Date'}
                     type="date"
                     dir="ltr"
                     value={selected.date}
-                    onChange={(date) => patchSelected({ date })}
+                    onChange={(date) => patchDraft({ date })}
                   />
                 </div>
 
@@ -240,26 +310,27 @@ export const ArticlesEditor: React.FC<EditorProps> = ({ lang, content, updateCon
                   <BilingualField
                     label={lang === 'ar' ? 'التصنيف' : 'Category'}
                     value={selected.category}
-                    onChange={(category) => patchSelected({ category })}
+                    onChange={(category) => patchDraft({ category })}
                   />
                   <BilingualField
                     label={lang === 'ar' ? 'مدة القراءة' : 'Read Time'}
                     value={selected.readTime}
-                    onChange={(readTime) => patchSelected({ readTime })}
+                    onChange={(readTime) => patchDraft({ readTime })}
                   />
                 </div>
 
                 <ImageUploadField
                   label={lang === 'ar' ? 'صورة غلاف المقال' : 'Article Cover Image'}
                   value={selected.coverImage || ''}
-                  onChange={(coverImage) => patchSelected({ coverImage })}
+                  onChange={(coverImage) => patchDraft({ coverImage })}
+                  folder="articles"
                   lang={lang}
                 />
 
                 <BilingualField
                   label={lang === 'ar' ? 'ملخص قصير (Excerpt)' : 'Short Excerpt'}
                   value={selected.excerpt}
-                  onChange={(excerpt) => patchSelected({ excerpt })}
+                  onChange={(excerpt) => patchDraft({ excerpt })}
                   multiline
                   rows={2}
                 />
@@ -271,7 +342,7 @@ export const ArticlesEditor: React.FC<EditorProps> = ({ lang, content, updateCon
                     rows={6}
                     value={selected.content.en.join('\n\n')}
                     onChange={(val) =>
-                      patchSelected({
+                      patchDraft({
                         content: {
                           ...selected.content,
                           en: val.split(/\n{2,}/),
@@ -285,7 +356,7 @@ export const ArticlesEditor: React.FC<EditorProps> = ({ lang, content, updateCon
                     rows={6}
                     value={selected.content.ar.join('\n\n')}
                     onChange={(val) =>
-                      patchSelected({
+                      patchDraft({
                         content: {
                           ...selected.content,
                           ar: val.split(/\n{2,}/),
@@ -302,7 +373,7 @@ export const ArticlesEditor: React.FC<EditorProps> = ({ lang, content, updateCon
                     </span>
                     <select
                       value={selected.relatedServiceSlug || ''}
-                      onChange={(e) => patchSelected({ relatedServiceSlug: e.target.value })}
+                      onChange={(e) => patchDraft({ relatedServiceSlug: e.target.value })}
                       className="w-full h-10 px-3 rounded-xl border border-[#430DFF]/15 bg-white text-sm"
                     >
                       <option value="">{lang === 'ar' ? 'بدون' : 'None'}</option>
@@ -320,7 +391,7 @@ export const ArticlesEditor: React.FC<EditorProps> = ({ lang, content, updateCon
                     </span>
                     <select
                       value={selected.relatedCaseId || ''}
-                      onChange={(e) => patchSelected({ relatedCaseId: e.target.value })}
+                      onChange={(e) => patchDraft({ relatedCaseId: e.target.value })}
                       className="w-full h-10 px-3 rounded-xl border border-[#430DFF]/15 bg-white text-sm"
                     >
                       <option value="">{lang === 'ar' ? 'بدون' : 'None'}</option>

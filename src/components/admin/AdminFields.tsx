@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Image as ImageIcon, Trash2, Upload } from 'lucide-react';
 import type { BilingualText } from '../../data/defaultContent';
 import type { Lang } from '../../data/avenoreData';
-import { readImageAsDataUrl } from '../../utils/imageUpload';
+import { uploadImageToSupabase } from '../../utils/imageUpload';
 
 export const SectionCard: React.FC<{
   title: string;
@@ -125,7 +125,17 @@ export const ImageUploadField: React.FC<{
   darkPreview?: boolean;
   defaultValue?: string;
   maxWidth?: number;
-}> = ({ label, value, onChange, lang, darkPreview = false, defaultValue, maxWidth = 1400 }) => {
+  folder?: string;
+}> = ({
+  label,
+  value,
+  onChange,
+  lang,
+  darkPreview = false,
+  defaultValue,
+  maxWidth = 1400,
+  folder = 'media',
+}) => {
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -136,8 +146,8 @@ export const ImageUploadField: React.FC<{
     setUploading(true);
     setError(null);
     try {
-      const dataUrl = await readImageAsDataUrl(file, maxWidth, 0.82);
-      onChange(dataUrl);
+      const publicUrl = await uploadImageToSupabase(file, folder, maxWidth);
+      onChange(publicUrl);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Upload failed');
     } finally {
@@ -216,21 +226,15 @@ export const ImageUploadField: React.FC<{
           <input
             type="text"
             dir="ltr"
-            value={value.startsWith('data:') ? '' : value}
+            value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder={
-              value.startsWith('data:')
-                ? lang === 'ar'
-                  ? 'تم رفع صورة محلية — الصق رابطاً جديداً للاستبدال'
-                  : 'Local image uploaded — paste a URL to replace'
-                : 'https://... or /brand/...'
-            }
+            placeholder="https://... or /brand/..."
             className="w-full h-9 px-3 rounded-lg border border-[#430DFF]/15 bg-white text-xs text-[#140836] focus:border-[#430DFF] focus:outline-none"
           />
           <p className="text-[11px] text-[#140836]/55">
             {lang === 'ar'
-              ? 'يمكنك رفع صورة من جهازك (يتم ضغطها تلقائياً) أو لصق رابط مباشر.'
-              : 'Upload a local image (auto-compressed) or paste a direct image URL.'}
+              ? 'تُرفع الصورة مباشرة إلى Supabase Storage (مضغوطة تلقائياً) وتظهر لجميع الزوار.'
+              : 'Images upload directly to Supabase Storage (auto-compressed) for all visitors.'}
           </p>
           {error && <p className="text-xs text-red-600 font-medium">{error}</p>}
         </div>
